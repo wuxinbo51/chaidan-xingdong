@@ -26,8 +26,8 @@
     try {
       if (!ctx) {
         ctx = new AC(); master = ctx.createGain(); master.gain.value = .72; master.connect(ctx.destination);
-        musicBus = ctx.createGain(); musicBus.gain.value = .23; musicBus.connect(master);
-        fxBus = ctx.createGain(); fxBus.gain.value = .36; fxBus.connect(master);
+        musicBus = ctx.createGain(); musicBus.gain.value = .55; musicBus.connect(master);
+        fxBus = ctx.createGain(); fxBus.gain.value = .70; fxBus.connect(master);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!timer) { nextBeat = ctx.currentTime + .08; timer = setInterval(schedule, 120); }
@@ -77,10 +77,19 @@
     try { localStorage.setItem(prefsKey, JSON.stringify(prefs)); } catch (_) {}
     init(); updateButtons(); if (kind === 'effects' && prefs.effects) effect('click');
   });
+  // Some mobile browsers only unlock audio on the completed click or touch gesture.
   document.addEventListener('pointerdown', event => {
-    if (event.target.closest('.audio-controls')) return;
-    if (init() && event.target.closest('button,[data-action],[data-nav]')) effect('click');
+    if (!event.target.closest('.audio-controls')) init();
   }, { capture: true, passive: true });
+  document.addEventListener('click', event => {
+    if (event.target.closest('.audio-controls')) return;
+    if (!init()) return;
+    if (event.target.closest('button,[data-action],[data-nav]')) {
+      if (ctx.state === 'running') effect('click');
+      else ctx.resume().then(() => effect('click')).catch(() => {});
+    }
+  }, { capture: true });
+  document.addEventListener('touchend', () => { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); }, { capture: true, passive: true });
   document.addEventListener('keydown', event => {
     if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('.audio-controls')) {
       if (init() && event.target.closest('button,[data-action],[data-nav]')) effect('click');
