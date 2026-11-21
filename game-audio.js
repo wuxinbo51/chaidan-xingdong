@@ -70,7 +70,7 @@
   function effect(kind) {
     if (!prefs.effects || !ctx || ctx.state !== 'running') return;
     const t = ctx.currentTime + .005;
-    if (kind === 'click') tone(620,t,.065,'sine',.15,fxBus,820);
+    if (kind === 'click') tone(620,t,.09,'sine',.55,fxBus,820);
     if (kind === 'error') { tone(230,t,.17,'triangle',.23,fxBus,150); tone(175,t+.10,.18,'sine',.12,fxBus,120); }
     if (kind === 'step') { [440,554,659].forEach((n,i)=>tone(n,t+i*.09,.25,'triangle',.17,fxBus)); }
     if (kind === 'win') { [392,494,587,784].forEach((n,i)=>tone(n,t+i*.12,.4,'triangle',.20,fxBus)); }
