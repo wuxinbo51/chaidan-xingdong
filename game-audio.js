@@ -6,6 +6,13 @@
   try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem(prefsKey) || '{}') }; } catch (_) {}
   let ctx, master, musicBus, fxBus, timer, nextBeat = 0, beat = 0, lastPage = '', lastWarning = -1;
   const AC = window.AudioContext || window.webkitAudioContext;
+  const music = new Audio('bomb_music_02.mp3');
+  music.loop = true; music.preload = 'auto'; music.volume = 0.95;
+  function playMusic() {
+    if (prefs.music && !document.hidden && music.paused) {
+      const result = music.play(); if (result && result.catch) result.catch(() => {});
+    }
+  }
   const style = document.createElement('style');
   style.textContent = '.audio-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.audio-controls button{border:1px solid #52758b;background:#203b50;color:#e3f8ff;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;min-height:36px}.audio-controls button[aria-pressed="false"]{opacity:.65}';
   document.head.appendChild(style);
@@ -22,15 +29,15 @@
     });
   }
   function init() {
+    playMusic();
     if (!AC) return false;
     try {
       if (!ctx) {
-        ctx = new AC(); master = ctx.createGain(); master.gain.value = .72; master.connect(ctx.destination);
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
         musicBus = ctx.createGain(); musicBus.gain.value = .55; musicBus.connect(master);
-        fxBus = ctx.createGain(); fxBus.gain.value = .70; fxBus.connect(master);
+        fxBus = ctx.createGain(); fxBus.gain.value = 1; fxBus.connect(master);
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      if (!timer) { nextBeat = ctx.currentTime + .08; timer = setInterval(schedule, 120); }
       return true;
     } catch (_) { return false; }
   }
@@ -75,6 +82,7 @@
     const button = event.target.closest('[data-audio]'); if (!button) return;
     const kind = button.dataset.audio; prefs[kind] = !prefs[kind];
     try { localStorage.setItem(prefsKey, JSON.stringify(prefs)); } catch (_) {}
+    if (kind === 'music' && !prefs.music) music.pause();
     init(); updateButtons(); if (kind === 'effects' && prefs.effects) effect('click');
   });
   // Some mobile browsers only unlock audio on the completed click or touch gesture.
@@ -96,8 +104,8 @@
     }
   }, { capture: true });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && ctx && ctx.state === 'running') ctx.suspend().catch(() => {});
-    else if (ctx && (prefs.music || prefs.effects)) ctx.resume().catch(() => {});
+    if (document.hidden) { music.pause(); if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }
+    else { playMusic(); if (ctx && (prefs.music || prefs.effects)) ctx.resume().catch(() => {}); }
   });
   if (typeof render === 'function') {
     const originalRender = render;
