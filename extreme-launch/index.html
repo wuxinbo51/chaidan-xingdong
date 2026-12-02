@@ -1,0 +1,300 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101f31"><title>极限弹射 · 第一大关</title><style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#0a1421;color:#eff8ff}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at top,#284760,#0a1421 72%);overscroll-behavior:none}main{max-width:560px;margin:0 auto;padding:14px 13px max(16px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.brand{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#8ab0cc;letter-spacing:2px;margin-bottom:10px}.brand b{font-size:15px;color:#e6f3ff;letter-spacing:1px}.pill{font-size:10px;background:#263f53;border:1px solid #42677f;padding:4px 8px;border-radius:7px}.head{display:flex;justify-content:space-between;align-items:center;margin:8px 1px 12px}.head strong{font-size:26px;font-weight:850;letter-spacing:1px}.head small,small{display:block;color:#9fb9cf;font-size:11px}.score{text-align:right}.score b{font-size:25px;color:#ffd36a;font-variant-numeric:tabular-nums}.progress{height:7px;background:#263c51;border-radius:7px;overflow:hidden;margin-top:7px}.progress i{height:100%;display:block;background:linear-gradient(90deg,#43d5ab,#9bffcf);border-radius:7px;transition:width .2s}.progressrow{display:flex;justify-content:space-between;font-size:11px;color:#9bb8cf}.row{display:flex;gap:7px;margin:9px 0}.row button{flex:1}button{border:1px solid #3b5970;border-radius:10px;background:linear-gradient(#354e65,#243a50);color:#e6f3ff;font:700 14px system-ui;padding:11px 8px;cursor:pointer;touch-action:manipulation}button.active,button.gold{border-color:#e6ac4e;background:linear-gradient(#ffd97f,#ffb844);color:#34250d;box-shadow:inset 0 -3px #c98b2b}button:disabled{opacity:.38;cursor:default}.stats{display:flex;gap:7px;margin:9px 0}.stat{flex:1;border:1px solid #3b5971;border-radius:11px;padding:7px 4px;text-align:center;background:linear-gradient(#2a4258,#1b2e43)}.stat b{font-size:24px;display:block;font-variant-numeric:tabular-nums;color:#ffd373}.stat b.urgent{color:#ff8b80}#pass{color:#79f9c5}canvas{display:block;width:100%;height:auto;max-height:53dvh;object-fit:contain;border:1px solid #52748c;border-radius:13px;background:#102336;touch-action:none!important;overscroll-behavior:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#hint{text-align:center;font-size:13px;line-height:1.5;color:#cbdff0;min-height:43px;padding:9px 3px 3px}#action{width:100%;margin:3px 0 5px;background:#20556f;color:#b0ecff;min-height:45px}#action.live{background:#6ce4ff;color:#133c55;box-shadow:0 0 18px #6ce4ff55,inset 0 -3px #309ab6}#action[hidden]{display:none}.bottom{display:flex;gap:7px}.bottom button{flex:1;min-height:47px}.bottom #sound{flex:0 0 44px}.foot{display:flex;justify-content:space-between;color:#a6bfd3;font-size:11px;margin:12px 2px}.foot b{color:#ffd36e}dialog{border:1px solid #507289;border-radius:16px;background:#1c3449;color:#eff8ff;padding:18px;width:min(90vw,470px)}dialog::backdrop{background:#07111dc9}dialog h2{margin:0 0 10px;font-size:22px}#levelgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}#levelgrid button{padding:10px 2px}#levelgrid .done{background:#246e58;color:#a3ffda}#levelgrid .current{outline:2px solid #ffcc6d}#levelgrid .current:not(.done){color:#ffce72}dialog p{font-size:13px;color:#bed3e5}#finalscore{font-size:48px;color:#ffd36b;font-weight:800}#selectdialog button:last-child{width:auto}button:focus-visible{outline:2px solid #b9eaff;outline-offset:2px}@media(min-height:850px){canvas{max-height:none}main{padding-top:24px}}@media(max-height:650px){main{padding-top:6px}.brand{margin-bottom:2px}.head{margin:4px 0}.head strong{font-size:20px}.row,.stats{margin:5px 0}.stat{padding:4px}.stat b{font-size:20px}#hint{min-height:29px;font-size:12px;padding:5px 0}.foot{margin:6px 2px}.bottom button{min-height:39px;padding:8px}}
+</style></head><body><main>
+<div class="brand"><b>✦ 极限弹射</b><span class="pill">V1.0 · 完整大关</span></div>
+<div class="head"><div><small id="chapter"></small><strong id="name"></strong></div><div class="score"><small>大关总分</small><b id="total">0</b></div></div>
+<div class="progressrow"><span>大关进度</span><b id="cleared">0/18</b></div><div class="progress"><i id="bar"></i></div>
+<div class="row"><button id="easy">简单模式</button><button id="hard">挑战模式</button><button id="choose">选关</button></div>
+<div class="stats"><div class="stat"><small>剩余时间</small><b id="time">14.0</b></div><div class="stat"><small>弹射机会</small><b id="shots">● ●</b></div><div class="stat"><small id="passlabel">信号门</small><b id="pass">0/2</b></div></div>
+<canvas id="board" width="360" height="350" aria-label="按住瞄准，松手发射的游戏区域"></canvas><div id="hint"></div><button id="action" hidden disabled>飞行技能</button>
+<div class="bottom"><button id="retry">↻ 重试本关</button><button id="next" class="gold" disabled>下一关 →</button><button id="sound" aria-label="声音开关">♪</button></div><div class="foot"><span>完美通关 <b id="perfect">0</b>/18</span><span>最高总分 <b id="best">0</b></span></div></main>
+<dialog id="selectdialog"><h2>选择关卡</h2><p>通关后自动解锁下一关。简单和挑战模式分别保存进度。</p><div id="levelgrid"></div><div class="row"><button id="closeselect">返回游戏</button></div></dialog>
+<dialog id="finish"><h2>第一大关完成！</h2><div id="finalscore"></div><p>完美通关 <b id="finalperfect"></b></p><div class="row"><button id="restart" class="gold">新一轮挑战</button><button id="closefinish">返回</button></div></dialog>
+<script>function gameCore(){
+const X=28,E=332,TOP=24,BOT=326,R=7,DT=1/120,BASE=1.4,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const g=x=>({x,type:"gate"}),q=(x,type,y,more={})=>({x,type,y,...more});
+const levels=[
+["双门突袭","抓准时机，一发连续穿过两道门。",190,0,[g(120),g(225)],29,65,14,{}],
+["斜线飞跃","接收站在斜上方，寻找两门交会的时机。",244,-.49,[g(113),g(228)],29,39,16,{opp:1}],
+["三连暴击","一次三连穿！失误后还可以补救。",125,.31,[g(100),g(178),g(254)],27,39,18,{opp:1}],
+["反弹大师","利用蓝色墙壁反弹，改变飞行轨迹。",185,-.9,[g(108),g(255)],30,22,20,{bounce:1}],
+["最后一票","绿色稳妥路线，金色高风险路线奖励350分。",175,.23,[g(123),g(188),g(255)],28,25,22,{fork:1,mAlt:-.31}],
+["双重反弹","连续利用上下两面墙，完成意想不到的三连穿。",170,-1.85,[g(90),g(175),g(250)],30,24,20,{bounce:1}],
+["空间传送","进入紫色传送门，飞船将从另一侧出现。",205,-.65,[g(90),q(130,"portal",138.7,{ex:180,ey:275}),g(240),g(290)],28,32,20,{}],
+["弹板变向","击中橙色弹板，飞船立刻改变方向。",100,.84,[g(95),q(166,"spring",215.92),g(220),g(275)],28,30,22,{}],
+["超速跃迁","穿过加速环，抓住加速后的连穿时机。",200,-.2,[g(90),q(140,"boost",177.6),g(200),g(270)],29,37,20,{}],
+["引力弯道","蓝色引力场让飞船走出弧线。",145,.45,[g(85),g(172),g(272)],29,30,20,{curve:[100,240,-.006]}],
+["双星分裂","一次发射分裂成两艘飞船，两艘都要抵达。",175,.08,[g(84),q(130,"split",183.16),g(210),g(278)],28,22,23,{split:1}],
+["机关连锁","击中黄色开关，后方信号门才会打开。",190,-.42,[g(80),q(115,"switch",153.46),g(198),g(266)],28,28,23,{}],
+["空间大冒险","传送、反弹、连续穿门，一次完成。",245,-.85,[g(80),q(118,"portal",168.5,{ex:174,ey:90}),g(230),g(290)],28,27,25,{bounce:1}],
+["磁力收集","吸取两个金色货箱，全部带到接收站。",205,-.15,[q(82,"cargo",197),g(137),q(211,"cargo",177),g(275)],29,30,20,{}],
+["空中变向","进入蓝色减速区，点击画面或技能按钮，反转方向。",235,-.55,[g(94),q(230,"check"),g(264)],31,23,23,{action:"turn",zone:[114,225],auto:169}],
+["空中接力","先降落到移动中转站，再发射完成第二段。",245,-.66,[g(90),q(170,"relay"),g(252)],31,25,28,{relay:1,m2:.56}],
+["蓄能破墙","吸收能量核心，撞碎墙壁并加速穿门。",245,-.35,[q(92,"charge",222.6),q(158,"wall"),g(222),g(282)],29,28,22,{}],
+["时空冻结","救起货箱，进入蓝色区域点击冻结，让门和终点停止移动。",170,.05,[g(88),q(118,"cargo",174.5),q(199,"check"),g(228),g(283)],29,42,26,{action:"freeze",zone:[120,194],auto:150,moving:1}]
+].map(([name,tip,y,m,g,r,a,T,other])=>({name,tip,y,m,g,r,a,T,...other}));
+const initial=(l,phase=0)=>({x:X,y:l.y,m:0,phase,frozen:0,used:false,turn:false,freezeUsed:false,boost:false,charge:false,broken:false,sw:false,split:false,relay:false,passed:[],cargo:[],bounces:0,branch:0,done:false});
+const copy=b=>({...b,passed:[...b.passed],cargo:[...b.cargo]});
+const active=(l,b)=>!!l.action&&!b.used&&b.x>=l.zone[0]&&b.x<l.zone[1];
+function power(l,b){if(!active(l,b))return false;b.used=true;if(l.action==="turn"){b.m=-b.m;b.turn=true}else{b.frozen=3;b.freezeUsed=true}return true}
+function phase(b,dt){let hold=Math.min(b.frozen,dt);b.frozen-=hold;b.phase+=dt-hold}
+const radius=(l,mode,extra)=>l.r+(mode==="easy"?12:0)+(extra?8:0);
+function model(l,ref,idx,b,mode,extra){let r=radius(l,mode,extra),z=ref[idx];if(!z)return{y:175,r};if(l.fork&&b.branch===1)r-=mode==="easy"?3:8;return{y:cl(z.y+l.a*(mode==="easy"?.55:1)*(l.opp&&idx%2?-1:1)*Math.sin((b.phase-z.phase)*(mode==="easy"?1.35:2.05)),TOP+r,BOT-r),r}}
+function dock(l,refs,b,mode,extra,branch=b.branch){let z=refs[branch]?.dock||refs[0]?.dock||{y:175,phase:0};return{y:z.y+(l.moving?(mode==="easy"?24:38)*Math.sin((b.phase-z.phase)*2.05):0),r:(l.fork&&branch===1?26:38)+(mode==="easy"?12:0)+(extra?8:0)}}
+function advance(l,b,dt,mode,extra,refs,reference=false,autopower=false){
+const out=[];
+if(autopower&&l.action&&!b.used&&b.x>=l.auto&&active(l,b)){power(l,b);out.push({type:"power",x:b.x,y:b.y,ok:true})}
+let remain=dt;
+for(let j=0;j<6&&remain>1e-8&&!b.done;j++){
+let speed=l.action&&active(l,b)?(mode==="easy"?54:72):b.boost?480:335;
+let nx=Math.min(E,b.x+speed*remain/Math.sqrt(1+b.m*b.m));
+let e=l.g.find(q=>q.x>b.x+1e-6&&q.x<=nx+1e-7),idx=e?l.g.indexOf(e):-1;
+if(e)nx=e.x;else if(nx>=E-1e-7)e={x:E,type:"dock"};
+let k=l.curve&&b.x>=l.curve[0]&&b.x<l.curve[1]?l.curve[2]:0;
+if(l.curve){let boundary=l.curve.slice(0,2).find(x=>x>b.x+1e-6&&x<nx-1e-6);if(boundary!==undefined){nx=boundary;e=null;idx=-1}}
+let dx=nx-b.x,ny=b.y+b.m*dx+k*dx*dx/2,wall=null;
+if(l.bounce&&(ny<TOP||ny>BOT)){wall=ny<TOP?TOP:BOT;dx=cl((wall-b.y)/b.m,0,dx);nx=b.x+dx;ny=wall;e=null}
+let elapsed=dx*Math.sqrt(1+b.m*b.m)/speed;phase(b,elapsed);remain=Math.max(0,remain-elapsed);b.x=nx;b.y=ny;b.m+=k*dx;
+if(wall!==null){b.m=-b.m;b.bounces++;out.push({type:"bounce",x:b.x,y:b.y,ok:true});continue}
+if(b.y<TOP||b.y>BOT){b.y=cl(b.y,TOP,BOT);b.done=true;out.push({type:"boundary",x:b.x,y:b.y,ok:false});break}
+if(!e){if(dx<1e-8)break;continue}
+let ev={type:e.type,x:b.x,y:b.y,phase:b.phase,idx,ok:true,branch:b.branch};
+let ref=refs?.[b.branch]||refs?.[0]||{};
+if(e.type==="gate"||e.type==="relay"){
+let h=reference?{y:b.y,r:radius(l,mode,extra)}:model(l,ref,idx,b,mode,extra);
+if(l.fork&&!reference&&e.type==="gate"){let a=model(l,refs[0],idx,{...b,branch:0},mode,extra),z=model(l,refs[1],idx,{...b,branch:1},mode,extra);h=Math.abs(b.y-a.y)-a.r<=Math.abs(b.y-z.y)-z.r?a:z}
+ev.cy=h.y;ev.r=h.r;ev.ok=reference||Math.abs(b.y-h.y)<=h.r-R;
+if(e.type==="gate"&&l.g.some(q=>q.type==="switch"&&q.x<e.x)&&!b.sw)ev.ok=false;
+if(ev.ok&&e.type==="gate"&&!b.passed.includes(idx))b.passed.push(idx);
+if(ev.ok&&e.type==="relay")b.relay=true;
+}else if(["portal","spring","boost","split","switch","charge","cargo"].includes(e.type)){
+let r=32+(mode==="easy"?10:0)+(extra?9:0);ev.cy=e.y;ev.r=r;ev.ok=reference||Math.abs(b.y-e.y)<=r;
+if(ev.ok){
+if(e.type==="portal"){b.x=e.ex;b.y=cl(e.ey+b.y-e.y,TOP+1,BOT-1);ev.out={x:b.x,y:b.y}}
+if(e.type==="spring")b.m=-b.m;
+if(e.type==="boost")b.boost=true;
+if(e.type==="split"){b.split=true;b.m+=b.branch===0?-.46:.46}
+if(e.type==="switch")b.sw=true;
+if(e.type==="charge")b.charge=true;
+if(e.type==="cargo"&&!b.cargo.includes(idx))b.cargo.push(idx);
+}
+}else if(e.type==="wall"){ev.ok=b.charge||b.broken;if(ev.ok){b.charge=false;b.broken=true;b.boost=true}}
+else if(e.type==="check")ev.ok=l.action==="turn"?b.turn:b.freezeUsed;
+else if(e.type==="dock"){
+let h=reference?{y:b.y,r:38}:dock(l,refs,b,mode,extra);
+if(l.fork&&!reference){let z=dock(l,refs,b,mode,extra,1);if(Math.abs(b.y-z.y)<=z.r){h=z;ev.bonus=350}}
+ev.cy=h.y;ev.r=h.r;
+ev.ok=reference||(Math.abs(b.y-h.y)<=h.r&&b.passed.length===l.g.filter(q=>q.type==="gate").length&&b.cargo.length===l.g.filter(q=>q.type==="cargo").length&&(!l.relay||b.relay)&&(!l.action||(l.action==="turn"?b.turn:b.freezeUsed))&&(!l.split||b.split)&&(!l.g.some(q=>q.type==="wall")||b.broken));
+b.done=true;
+}
+out.push(ev);
+if(!ev.ok){b.done=true;break}
+if(e.type==="relay")break;
+}
+return out;
+}
+function reference(l,mode,branch=0){let b=initial(l,BASE);b.branch=branch;b.m=l.fork&&branch===1?l.mAlt:l.m;let refs={};
+for(let i=0;i<3000&&!b.done;i++){for(let e of advance(l,b,DT,mode,false,null,true,true)){if(e.type==="gate"||e.type==="relay")refs[e.idx]={y:e.y,phase:e.phase};if(e.type==="relay"&&e.ok){b.m=l.m2;phase(b,.2)}if(e.type==="dock")refs.dock={y:e.y,phase:e.phase}}}return refs}
+function makeRefs(l,mode){return [reference(l,mode,0),...(l.split||l.fork?[reference(l,mode,1)]:[])]}
+function test(l,mode,branch=0){let refs=makeRefs(l,mode),b=initial(l,BASE);b.branch=branch;b.m=l.fork&&branch===1?l.mAlt:l.m;let es=[];for(let i=0;i<3000&&!b.done;i++){let events=advance(l,b,DT,mode,false,refs,false,true);es.push(...events);if(events.some(e=>e.type==="relay"&&e.ok)){b.m=l.m2;phase(b,.2)}}return es.at(-1)?.type==="dock"&&es.at(-1)?.ok}
+return{X,E,TOP,BOT,R,DT,cl,levels,initial,copy,active,power,phase,radius,model,dock,advance,makeRefs,test};
+}
+(function browserGame(){
+"use strict";
+const K=gameCore(),{X,E,TOP,BOT,DT,cl,levels}=K,$=x=>document.getElementById(x),cv=$("board"),c=cv.getContext("2d"),W=360,H=350;
+let data={mode:"hard",easy:{scores:[],perfect:[],index:0,best:0},hard:{scores:[],perfect:[],index:0,best:0},sound:true};
+try{const v=JSON.parse(localStorage.getItem("extreme-launch-campaign-v1"));if(v&&v.easy&&v.hard)data={...data,...v}}catch(_){}
+let mode=data.mode==="easy"?"easy":"hard",index=cl(Number(data[mode].index)||0,0,17),L,refs,s,aim=null,pointer=null,touch=null,last=0,acc=0,parts=[],trail=[],banner="",bt=0,flash=0,shake=0,audio=null;
+const record=()=>data[mode],total=()=>record().scores.reduce((a,b)=>a+(b||0),0);
+function save(){data.mode=mode;record().index=index;try{localStorage.setItem("extreme-launch-campaign-v1",JSON.stringify(data))}catch(_){}}
+function tone(f,d=.12,delay=0,vol=.08,type="triangle"){if(!data.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();let t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.01)}catch(_){}}
+function burst(x,y,col,n=24,square=false){for(let i=0;i<n;i++){let a=Math.random()*6.283,v=30+Math.random()*160;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:1+Math.random()*3,t:.25+Math.random()*.55,col,square})}}
+function say(t,d=1.4){banner=t;bt=d}
+function hint(t){$("hint").textContent=t}
+function clearInput(){aim=null;pointer=null;touch=null}
+function unlock(){let i=0;while(record().scores[i]&&i<17)i++;return i}
+function maxShots(){return L.relay?3:2}
+function perfectShots(){return L.relay?2:1}
+function isExtra(before=false){return maxShots()-s.shots-(before?0:1)>=(L.relay&&s.b.relay?2:1)}
+function reset(){
+L=levels[index];refs=K.makeRefs(L,mode);let b=K.initial(L);
+s={b,cp:K.copy(b),state:"ready",started:false,t:0,shots:maxShots(),flights:[],delivered:new Set(),seen:new Set(),combo:0,bonus:0,score:0,reason:"",lastHit:null};
+clearInput();parts=[];trail=[];flash=shake=0;say(L.name,1.4);hint(L.tip);
+$("name").textContent=L.name;$("chapter").textContent="第一大关 · "+String(index+1).padStart(2,"0")+" / 18";
+$("easy").classList.toggle("active",mode==="easy");$("hard").classList.toggle("active",mode==="hard");
+$("next").disabled=true;$("next").textContent=index===17?"查看整章成绩":"下一关 →";
+$("action").hidden=!L.action;$("sound").textContent=data.sound?"♪":"♪×";
+save();hud();grid();
+}
+function grid(){
+let box=$("levelgrid");box.textContent="";
+levels.forEach((l,i)=>{let b=document.createElement("button");b.textContent=String(i+1).padStart(2,"0");b.title=l.name;b.className=(i===index?" current":"")+(record().scores[i]?" done":"");b.disabled=i>unlock();b.onclick=()=>{index=i;$("selectdialog").close();reset()};box.append(b)})
+}
+function hud(){
+$("time").textContent=Math.max(0,L.T-s.t).toFixed(1);$("time").classList.toggle("urgent",L.T-s.t<5);
+$("shots").textContent=Array.from({length:maxShots()},(_,i)=>i<s.shots?"●":"○").join(" ");
+$("pass").textContent=L.split?s.delivered.size+"/2":s.b.passed.length+"/"+L.g.filter(e=>e.type==="gate").length;
+$("passlabel").textContent=L.split?"送达飞船":"信号门";
+$("total").textContent=total();$("cleared").textContent=record().scores.filter(Boolean).length+"/18";
+$("bar").style.width=(record().scores.filter(Boolean).length/18*100)+"%";
+$("perfect").textContent=record().perfect.filter(Boolean).length;$("best").textContent=record().best||0;
+if(L.action){let on=s.state==="fly"&&K.active(L,s.b);$("action").disabled=!on;$("action").classList.toggle("live",on);$("action").textContent=L.action==="turn"?(s.b.turn?"✓ 变向完成":on?"↱ 现在点击变向！":"↱ 进入蓝区后变向"):(s.b.freezeUsed?"❄ 冻结完成":on?"❄ 现在点击冻结！":"❄ 进入蓝区后冻结")}
+}
+function dir(){if(!aim)return null;let dx=aim.x-s.b.x,dy=aim.y-s.b.y;if(dx<3||Math.hypot(dx,dy)<9)return null;return Math.tan(cl(Math.atan2(dy,dx),-1.25,1.25))}
+function launch(){
+if(s.state!=="aim")return;let m=dir();aim=null;
+if(m===null){s.state="idle";hint("朝右边瞄准，再松手。");return}
+s.shots--;s.combo=0;s.seen=new Set();s.b.m=m;s.b.done=false;s.b.used=!!(s.b.turn||s.b.freezeUsed);
+if(L.split){
+s.flights=[0,1].filter(b=>!s.delivered.has(b)).map(branch=>({...K.copy(s.b),branch,done:false}));
+}else s.flights=[s.b];
+s.state="fly";burst(s.b.x,s.b.y,"#ffcf70",14);tone(190,.15,0,.09);hint("飞行中…");hud()
+}
+function activate(){if(s.state!=="fly"||!K.power(L,s.b))return;s.cp=K.copy(s.b);burst(s.b.x,s.b.y,"#a4e6ff",36);say(L.action==="turn"?"空中变向！":"时空冻结！",1.8);tone(430,.15);tone(880,.2,.08);flash=.35;hud()}
+const reason={gate:"撞上信号门",relay:"未抵达接力站",portal:"错过传送门",spring:"错过变向弹板",boost:"错过加速环",split:"错过分裂核心",switch:"错过联动开关",cargo:"漏掉必需货箱",charge:"没有吸收到能量",wall:"能量不足，未能破墙",check:"错过技能释放时机",dock:"未完成交付",boundary:"飞出航道"};
+function fail(t){s.state="fail";s.reason=t;clearInput();shake=5;tone(130,.22);hint("只重试当前关，之前的成绩全部保留。");hud()}
+function recover(e){
+if(!s.shots){fail(reason[e?.type]||"挑战失败");return}
+let p=s.b.phase;
+if(L.split){s.b=K.initial(L,p)}else{s.b=K.copy(s.cp);s.b.phase=p;s.b.frozen=0;s.b.done=false}
+s.state="idle";s.flights=[];clearInput();say("还有一次补救机会！",1.8);
+hint((reason[e?.type]||"未完成交付")+"，"+(L.split?"保留已送达飞船":"从上个成功位置继续")+"，通道加宽。");hud()
+}
+function win(){
+s.state="win";clearInput();let perfect=maxShots()-s.shots===perfectShots();
+s.score=Math.round((perfect?740:500)+160*Math.max(0,L.T-s.t)/L.T+100+s.bonus);
+record().scores[index]=Math.max(record().scores[index]||0,s.score);record().perfect[index]=record().perfect[index]||perfect;record().best=Math.max(record().best||0,total());
+save();burst(E-10,s.b.y,"#7affc6",75);burst(E-35,s.b.y,"#ffd36b",30);flash=.6;
+[523,659,784,1047].slice(0,perfect?4:3).forEach((f,i)=>tone(f,.21,i*.09,.085,"sine"));
+$("next").disabled=false;hint(perfect?"完美完成！下一关是全新的挑战。":"补救成功！继续挑战下一关。");grid();hud()
+}
+function handle(e,b){
+let key=e.type+":"+e.idx+":"+Math.round(e.x)+":"+Math.round(e.y)+(e.type==="dock"?":"+e.branch:"");
+if(s.seen.has(key)&&L.split)return;s.seen.add(key);
+if(!e.ok){s.lastHit=e;burst(e.x,e.y,"#ff9978",26);shake=5;tone(125,.16);return}
+if(e.type==="gate"){s.combo++;burst(e.x,e.y,"#70ffbf",s.combo>1?34:18);tone(420+Math.min(s.combo,5)*160,.12);say(s.combo===1?"✓ 第一门通过":s.combo===2?"DOUBLE！双连穿！":s.combo===3?"TRIPLE！三连穿！":"连锁 ×"+s.combo);if(s.combo>1){flash=.32;shake=2}}
+else if(e.type==="dock"){s.delivered.add(e.branch);s.bonus=Math.max(s.bonus,e.bonus||0);burst(e.x,e.y,"#7affc7",35);tone(880,.2);say(L.split?"送达 "+s.delivered.size+"/2":"✓ 成功送达")}
+else if(e.type==="relay"){s.cp=K.copy(b);s.b=b;s.state="idle";s.flights=[];clearInput();say("接力成功！",1.8);burst(e.x,e.y,"#9ae8ff",35);tone(540,.14);tone(780,.16,.08);hint("已降落到中转站，请重新瞄准发射。")}
+else{let labels={bounce:"反弹！",portal:"空间跃迁！",spring:"弹板变向！",boost:"极速冲刺！",split:"分裂！双线飞行！",switch:"连锁机关启动！",charge:"能量充满！",cargo:"磁力捕获！货箱 +1",wall:"轰！击碎墙壁！",check:"技能释放成功！"};
+if(labels[e.type]){let col=e.type==="portal"||e.type==="split"?"#c3a4ff":e.type==="bounce"?"#8adeff":"#ffd16d";burst(e.x,e.y,col,e.type==="wall"?65:30,e.type==="wall");if(e.out)burst(e.out.x,e.out.y,col,35);say(labels[e.type]);tone(e.type==="wall"?100:390,.15);tone(770,.15,.07);flash=.3;if(e.type==="wall")shake=7}}
+}
+function step(dt){
+bt=Math.max(0,bt-dt);flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt*24);
+if(s.state==="ready")K.phase(s.b,dt);
+else if(!["win","fail"].includes(s.state)){
+if(s.started)s.t+=dt;
+if(s.t>=L.T){s.t=L.T;fail("时间耗尽")}
+else if(s.state==="fly"){
+let extra=isExtra();
+for(let b of [...s.flights]){
+if(b.done)continue;
+let ev=K.advance(L,b,dt,mode,extra,refs);
+if(!L.split)s.b=b;else s.b.phase=b.phase;
+for(let e of ev){handle(e,b);if(s.state!=="fly")break}
+if(s.state!=="fly")break;
+if(!L.split&&!b.done&&ev.some(e=>e.ok&&["gate","portal","spring","boost","charge","cargo","wall","switch","check"].includes(e.type)))s.cp=K.copy(b);
+if(!b.done)trail.push({x:b.x,y:b.y,t:.25,col:b.branch===1?"#c4a7ff":"#ffd16b"});
+}
+if(s.state==="fly"&&s.flights.every(b=>b.done)){if(s.delivered.size===(L.split?2:1)){if(L.split)s.b=s.flights.at(-1);win()}else recover(s.lastHit)}
+}else K.phase(s.b,dt)
+}
+parts.forEach(p=>{p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=65*dt});parts=parts.filter(p=>p.t>0);
+trail.forEach(p=>p.t-=dt);trail=trail.filter(p=>p.t>0);if(trail.length>100)trail.splice(0,trail.length-100)
+}
+function preview(){
+let m=dir();if(m===null)return [];
+let bs=L.split?[0,1].filter(b=>!s.delivered.has(b)):[0];
+return bs.map(branch=>{let b=K.copy(s.b);b.branch=branch;b.m=m;b.done=false;let p=[{x:b.x,y:b.y}],es=[];
+for(let i=0;i<1500&&!b.done;i++){let ev=K.advance(L,b,DT,mode,isExtra(true),refs,false,true);es.push(...ev);if(i%3===0||ev.length)p.push({x:b.x,y:b.y,jump:ev.some(e=>e.type==="portal"&&e.ok)});if(ev.some(e=>e.type==="relay"||!e.ok))break}
+return {p,es,branch}})
+}
+function rr(x,y,w,h,r,f,st){if(w<=0||h<=0)return;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));if(f){c.fillStyle=f;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=1;c.stroke()}}
+function line(x,y,a,b,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function circle(x,y,r,f,st,w=1){c.beginPath();c.arc(x,y,r,0,6.283);if(f){c.fillStyle=f;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=w;c.stroke()}}
+function txt(t,x,y,size=12,col="#fff",weight=700){c.font=weight+" "+size+"px system-ui";c.textAlign="center";c.textBaseline="middle";c.fillStyle=col;c.fillText(t,x,y)}
+function glow(col,fn){c.shadowColor=col;c.shadowBlur=10;fn();c.shadowBlur=0}
+function drawShip(b,angle,flying){
+c.save();c.translate(b.x,b.y);c.rotate(angle);
+if(flying){let len=b.boost?61:35,g=c.createLinearGradient(-len,0,-8,0);g.addColorStop(0,"#ff9b3800");g.addColorStop(.65,b.branch?"#ab8cff":"#ffad42");g.addColorStop(1,"#fff3bc");c.fillStyle=g;c.beginPath();c.moveTo(-9,-7);c.lineTo(-len,0);c.lineTo(-9,7);c.fill()}
+if(b.charge)glow("#ffd16d",()=>circle(0,0,22,"#ffca5e22","#ffda77",2));
+glow("#9fe5ff88",()=>rr(-14,-10,27,20,7,"#dcecf6","#fff"));
+rr(-10,-16,14,7,3,b.branch?"#b99bff":"#f8b84f");rr(-10,9,14,7,3,b.branch?"#b99bff":"#f8b84f");rr(2,-8,12,16,6,"#429dc9","#a9eaff");
+rr(-13,-7,11,14,3,"#ffce68","#fff0bc");line(-12,-1,-2,-1,"#a26b3d",1.5);line(-8,-7,-8,7,"#a26b3d",1.5);c.restore();
+b.cargo.forEach((_,i)=>{rr(b.x-8+i*13,b.y+17,12,12,3,"#ffce68","#fff0bc")})
+}
+function draw(){
+let b=s.b,extra=isExtra(s.state!=="fly");
+let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#26435b");g.addColorStop(1,"#0f2234");c.fillStyle=g;c.fillRect(0,0,W,H);
+c.save();if(shake)c.translate(Math.sin(performance.now()*.1)*shake,Math.cos(performance.now()*.08)*shake*.45);
+for(let x=12;x<W;x+=22)for(let y=20;y<H;y+=22){c.fillStyle="#b2d9f414";c.fillRect(x,y,1.4,1.4)}
+rr(7,15,346,320,12,null,"#4d6c83");
+if(L.bounce)for(let y of [TOP,BOT])glow("#73d9ff",()=>line(8,y,352,y,"#78d7ff",3));
+if(L.curve||L.zone){let [a,z]=L.curve||L.zone;rr(a,17,z-a,316,8,"#6acbff19","#7cddff66");for(let x=a+10;x<z;x+=21)for(let y=60;y<320;y+=40)txt(L.curve?"↑":"›",x,y,15,"#7dd7ff55");txt(L.curve?"引力场":L.action==="turn"?"变向区":"冻结区",(a+z)/2,30,11,"#a6ebff")}
+rr(8,L.y-23,40,46,8,"#2c4d62","#7194aa");txt("起点",28,L.y+32,10,"#b3ccdf");
+for(let i=0;i<L.g.length;i++){
+let e=L.g[i],x=e.x;
+if(e.type==="gate"||e.type==="relay"){
+let bs=(L.fork||L.split&&L.g.findIndex(q=>q.type==="split")<i)?[0,1]:[0];
+let hs=bs.map(branch=>({...K.model(L,refs[branch],i,{...b,branch},mode,extra),branch,col:branch?(L.fork?"#ffd36e":"#c9b0ff"):"#70f5bf"})).sort((a,z)=>a.y-z.y);
+if(e.type==="relay"){let h=hs[0];rr(x-11,h.y-h.r,22,2*h.r,8,"#246082","#9deaff");txt(b.relay?"✓":"⇥",x,h.y,23,"#bbf1ff");txt("接力站",x,h.y-h.r-10,10,"#aee8ff");continue}
+let locked=L.g.some(q=>q.type==="switch"&&q.x<x)&&!b.sw,prev=16;
+function wall(a,z){rr(x-7,a,14,z-a,4,"#567187","#8aa3b6");for(let yy=a+8;yy<z-5;yy+=17)line(x-4,yy,x+4,yy+4,"#334b60",2)}
+for(let h of hs){let a=h.y-h.r,z=h.y+h.r,col=locked?"#ff886e":h.col;if(a>prev)wall(prev,a);prev=Math.max(prev,z);rr(x-10,a,20,z-a,4,col+"16");glow(col,()=>{rr(x-12,a-3,24,6,3,col);rr(x-12,z-3,24,6,3,col)});if(locked)line(x,a,x,z,col,4);if(b.passed.includes(i)){circle(x,h.y,11,"#194e42","#6df9c0",2);txt("✓",x,h.y,16,"#75ffc4")}}
+if(prev<334)wall(prev,334);
+txt(String(L.g.slice(0,i+1).filter(q=>q.type==="gate").length).padStart(2,"0"),x,8,10,"#9ebcd5");
+}else if(e.type==="wall"){
+if(!b.broken){for(let y=17;y<332;y+=23)rr(x-11,y,22,21,3,"#ac8150","#d9ad78");rr(x-28,164,56,26,6,"#724c2e","#e7b777");txt("可击碎",x,177,11,"#ffe3b7")}else txt("通道打通",x,35,10,"#8cfdc8");
+}else if(e.type!=="check"){
+let r=32+(mode==="easy"?10:0)+(extra?9:0),col=e.type==="portal"||e.type==="split"?"#c8a4ff":"#ffd36f",labels={portal:"传送",spring:"弹板",boost:"加速",split:"分裂",switch:"开关",cargo:"货箱",charge:"能量"},icons={portal:"◎",spring:"↱",boost:"»",split:"⑂",switch:"ϟ",cargo:"▣",charge:"ϟ"};
+if(e.type==="portal"){for(let [px,py,t] of [[x,e.y,"入口"],[e.ex,e.ey,"出口"]]){glow(col,()=>rr(px-11,py-r,22,2*r,10,"#523d79",col));txt("◎",px,py,23,col);txt(t,px,py-r-10,10,col)}}
+else{circle(x,e.y,r,col+"12",col+"88");glow(col,()=>rr(x-13,e.y-13,26,26,6,e.type==="split"?"#5d477e":"#906a38",col));txt(e.type==="cargo"&&b.cargo.includes(i)?"✓":icons[e.type],x,e.y,21,col);txt(labels[e.type],x,e.y-r-10,10,col)}
+}
+}
+for(let branch of L.split||L.fork?[0,1]:[0]){let h=K.dock(L,refs,b,mode,extra,branch),col=branch?(L.fork?"#ffd36b":"#c8afff"):"#71f5c0";glow(col,()=>rr(319,h.y-h.r,29,2*h.r,8,"#174b43",col));txt(s.delivered.has(branch)?"✓":"★",333,h.y,21,col);txt(L.fork&&branch?"+350":L.split?"终点"+(branch+1):"接收站",330,cl(h.y-h.r-10,13,332),10,col)}
+for(let f of preview()){
+c.beginPath();f.p.forEach((p,i)=>i&&!p.jump?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.setLineDash([5,5]);c.strokeStyle=f.branch?"#c9b5ffdc":"#ffe4a5dc";c.lineWidth=1.8;c.stroke();c.setLineDash([]);
+for(let e of f.es){if(e.type==="gate"||e.type==="relay"){c.setLineDash([3,3]);line(e.x+15,e.cy-e.r,e.x+15,e.cy+e.r,"#c2f4fa99",2);c.setLineDash([])}if(e.type!=="check")circle(e.x,cl(e.y,TOP,BOT),e.type==="power"?7:4.5,e.type==="power"?"#86eaff":e.ok?"#75ffc4":"#ff9678","#fff",1)}
+}
+for(let p of trail){c.globalAlpha=p.t/.25*.55;circle(p.x,p.y,2+4*p.t/.25,p.col)}c.globalAlpha=1;
+if(s.state==="fly"){let seen=[];for(let a of s.flights){if(a.done||seen.some(p=>Math.hypot(p.x-a.x,p.y-a.y)<3))continue;seen.push(a);drawShip(a,Math.atan(a.m),true)}}else if(!["win","fail"].includes(s.state))drawShip(b,Math.atan(dir()||b.m||0),false);
+for(let p of parts){c.globalAlpha=Math.min(1,p.t*3);if(p.square)rr(p.x-p.r,p.y-p.r,p.r*2,p.r*2,1,p.col);else circle(p.x,p.y,p.r,p.col)}c.globalAlpha=1;
+if(b.frozen>0){rr(3,3,354,344,11,null,"#a6edff");txt("❄ 冻结 "+b.frozen.toFixed(1)+"s",180,18,12,"#c3f6ff")}
+if(flash){c.fillStyle="rgba(105,255,197,"+(flash*.18)+")";c.fillRect(0,0,W,H);rr(3,3,354,344,11,null,"#83ffd0")}
+if(bt>0&&!["win","fail"].includes(s.state)){let big=s.combo>1||banner.includes("轰");rr(47,42,266,big?38:28,9,"#10283beb",big?"#83ffd0":"#65859c");txt(banner,180,big?61:56,big?17:12,big?"#83ffd0":"#e3f4ff")}
+if(s.state==="ready"){rr(62,292,236,28,8,"#142b40ee","#597b95");txt("按住瞄准 → 松手弹射",180,306,13,"#e1f3ff")}
+if(s.state==="fly"&&K.active(L,b)){rr(74,290,212,30,8,"#246483","#a3eaff");txt("点击画面释放技能！",180,305,13,"#d1f7ff")}
+if(["win","fail"].includes(s.state)){
+let ok=s.state==="win",perfect=maxShots()-s.shots===perfectShots();
+c.fillStyle="#081625d5";c.fillRect(0,0,W,H);rr(25,62,310,227,18,"#203b50",ok?"#7affca":"#b99a70");
+txt(ok?(perfect?"完美通关！":"补救成功！"):"差一点，再试一次",180,103,26,ok?"#7dffca":"#ffd18c");
+if(ok){txt(perfect?"★ ★ ★":"★ ★",180,142,28,"#ffda75");txt("+"+s.score,180,187,41,"#ffd36a");txt(s.bonus?"高风险奖励 +350":"任务完成 · 进度已保存",180,230,13,"#d9eeff");txt(index===17?"第一大关完成！":"下一关："+levels[index+1].name,180,260,13,"#a8efda")}
+else{txt(s.reason,180,158,17,"#ffd6ac");txt("已通过 "+b.passed.length+" 道门",180,194,16,"#dbedff");txt("重试本关 · 前面成绩保留",180,247,12,"#b5d0e3")}
+}
+c.restore()
+}
+const opts={passive:false,capture:true};
+function consume(e){if(e.cancelable)e.preventDefault();e.stopPropagation()}
+function pos(x,y){let r=cv.getBoundingClientRect();return{x:cl((x-r.left)*W/r.width,0,W),y:cl((y-r.top)*H/r.height,0,H)}}
+function begin(x,y){if(s.state==="fly"){activate();return false}if(!["ready","idle"].includes(s.state)||!s.shots)return false;s.started=true;s.state="aim";aim=pos(x,y);bt=0;tone(325,.055,0,.025);hint("绿色预测点可通过 · 松手发射");return true}
+function cancel(){clearInput();if(s.state==="aim")s.state="idle"}
+cv.addEventListener("touchstart",e=>{consume(e);if(touch!==null)return;let t=e.changedTouches[0];if(t&&begin(t.clientX,t.clientY))touch=t.identifier},opts);
+cv.addEventListener("touchmove",e=>{consume(e);let t=Array.from(e.touches).find(t=>t.identifier===touch);if(t&&s.state==="aim")aim=pos(t.clientX,t.clientY)},opts);
+cv.addEventListener("touchend",e=>{consume(e);if(Array.from(e.changedTouches).some(t=>t.identifier===touch)){touch=null;launch()}},opts);
+cv.addEventListener("touchcancel",e=>{consume(e);cancel()},opts);
+cv.addEventListener("pointerdown",e=>{consume(e);if(e.pointerType==="touch")return;if(begin(e.clientX,e.clientY)){pointer=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}}},opts);
+cv.addEventListener("pointermove",e=>{consume(e);if(pointer===e.pointerId&&s.state==="aim")aim=pos(e.clientX,e.clientY)},opts);
+cv.addEventListener("pointerup",e=>{consume(e);if(pointer===e.pointerId){pointer=null;launch()}},opts);
+cv.addEventListener("pointercancel",e=>{consume(e);cancel()},opts);
+cv.addEventListener("lostpointercapture",e=>{if(pointer===e.pointerId)cancel()});
+["contextmenu","dragstart","gesturestart","gesturechange","gestureend","wheel"].forEach(t=>cv.addEventListener(t,consume,opts));
+window.addEventListener("blur",cancel);document.addEventListener("visibilitychange",()=>{cancel();last=0;acc=0});
+function setMode(m){if(m===mode)return;save();mode=m;index=cl(record().index||0,0,17);reset()}
+$("easy").onclick=()=>setMode("easy");$("hard").onclick=()=>setMode("hard");$("action").onclick=activate;$("retry").onclick=reset;
+$("next").onclick=()=>{if(s.state!=="win")return;if(index<17){index++;reset()}else{$("finalscore").textContent=total();$("finalperfect").textContent=record().perfect.filter(Boolean).length+"/18";$("finish").showModal()}};
+$("choose").onclick=()=>{grid();$("selectdialog").showModal()};$("closeselect").onclick=()=>$("selectdialog").close();
+$("closefinish").onclick=()=>$("finish").close();
+$("restart").onclick=()=>{if(confirm("重新开始本模式的18关挑战？最高总分将保留。")){record().scores=[];record().perfect=[];index=0;$("finish").close();reset()}};
+$("sound").onclick=()=>{data.sound=!data.sound;$("sound").textContent=data.sound?"♪":"♪×";save();if(data.sound)tone(550)};
+function loop(t){let dt=last?Math.min(.07,(t-last)/1000):0;last=t;if(!document.hidden&&!$("selectdialog").open&&!$("finish").open){acc+=dt;while(acc>=DT){step(DT);acc-=DT}}hud();draw();requestAnimationFrame(loop)}
+reset();requestAnimationFrame(loop);
+})();</script></body></html>
