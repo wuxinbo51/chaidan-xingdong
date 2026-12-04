@@ -4,13 +4,13 @@
 <div class="brand"><b>✦ 极限弹射</b><span class="pill">V1.0 · 完整大关</span></div>
 <div class="head"><div><small id="chapter"></small><strong id="name"></strong></div><div class="score"><small>大关总分</small><b id="total">0</b></div></div>
 <div class="progressrow"><span>大关进度</span><b id="cleared">0/18</b></div><div class="progress"><i id="bar"></i></div>
-<div class="row"><button id="easy">简单模式</button><button id="hard">挑战模式</button><button id="choose">选关</button></div>
+<div class="row"><button id="easy">简单模式</button><button id="hard">挑战模式</button><button id="choose">选关</button><button id="globalrank">全服榜</button></div>
 <div class="stats"><div class="stat"><small>剩余时间</small><b id="time">14.0</b></div><div class="stat"><small>弹射机会</small><b id="shots">● ●</b></div><div class="stat"><small id="passlabel">信号门</small><b id="pass">0/2</b></div></div>
 <canvas id="board" width="360" height="350" aria-label="按住瞄准，松手发射的游戏区域"></canvas><div id="hint"></div><button id="action" hidden disabled>飞行技能</button>
 <div class="bottom"><button id="retry">↻ 重试本关</button><button id="next" class="gold" disabled>下一关 →</button><button id="sound" aria-label="声音开关">♪</button></div><div class="foot"><span>完美通关 <b id="perfect">0</b>/18</span><span>最高总分 <b id="best">0</b></span></div></main>
 <dialog id="selectdialog"><h2>选择关卡</h2><p>通关后自动解锁下一关。简单和挑战模式分别保存进度。</p><div id="levelgrid"></div><div class="row"><button id="closeselect">返回游戏</button></div></dialog>
-<dialog id="finish"><h2>第一大关完成！</h2><div id="finalscore"></div><p>完美通关 <b id="finalperfect"></b></p><div class="row"><button id="restart" class="gold">新一轮挑战</button><button id="closefinish">返回</button></div></dialog>
-<script>function gameCore(){
+<dialog id="finish"><h2>第一大关完成！</h2><div id="finalscore"></div><p>完美通关 <b id="finalperfect"></b></p><div class="row"><button id="restart" class="gold">新一轮挑战</button><button id="finishrank">全服排行榜</button><button id="closefinish">返回</button></div></dialog>
+<script src="../global-rank/client.js?v=2"></script><script>function gameCore(){
 const X=28,E=332,TOP=24,BOT=326,R=7,DT=1/120,BASE=1.4,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const g=x=>({x,type:"gate"}),q=(x,type,y,more={})=>({x,type,y,...more});
 const levels=[
@@ -164,7 +164,7 @@ function win(){
 s.state="win";clearInput();let perfect=maxShots()-s.shots===perfectShots();
 s.score=Math.round((perfect?740:500)+160*Math.max(0,L.T-s.t)/L.T+100+s.bonus);
 record().scores[index]=Math.max(record().scores[index]||0,s.score);record().perfect[index]=record().perfect[index]||perfect;record().best=Math.max(record().best||0,total());
-save();burst(E-10,s.b.y,"#7affc6",75);burst(E-35,s.b.y,"#ffd36b",30);flash=.6;
+save();if(record().scores.filter(Boolean).length===18)window.GameRank?.submit(total());burst(E-10,s.b.y,"#7affc6",75);burst(E-35,s.b.y,"#ffd36b",30);flash=.6;
 [523,659,784,1047].slice(0,perfect?4:3).forEach((f,i)=>tone(f,.21,i*.09,.085,"sine"));
 $("next").disabled=false;hint(perfect?"完美完成！下一关是全新的挑战。":"补救成功！继续挑战下一关。");grid();hud()
 }
@@ -295,6 +295,7 @@ $("choose").onclick=()=>{grid();$("selectdialog").showModal()};$("closeselect").
 $("closefinish").onclick=()=>$("finish").close();
 $("restart").onclick=()=>{if(confirm("重新开始本模式的18关挑战？最高总分将保留。")){record().scores=[];record().perfect=[];index=0;$("finish").close();reset()}};
 $("sound").onclick=()=>{data.sound=!data.sound;$("sound").textContent=data.sound?"♪":"♪×";save();if(data.sound)tone(550)};
-function loop(t){let dt=last?Math.min(.07,(t-last)/1000):0;last=t;if(!document.hidden&&!$("selectdialog").open&&!$("finish").open){acc+=dt;while(acc>=DT){step(DT);acc-=DT}}hud();draw();requestAnimationFrame(loop)}
+function loop(t){let dt=last?Math.min(.07,(t-last)/1000):0;last=t;if(!document.hidden&&!$("selectdialog").open&&!$("finish").open&&!document.getElementById("gr-dialog")?.open){acc+=dt;while(acc>=DT){step(DT);acc-=DT}}hud();draw();requestAnimationFrame(loop)}
+window.GameRank?.configure({game:"extreme-launch",mode:()=>mode});$("globalrank").onclick=()=>{if(s.state==="fly"||s.state==="aim"){hint("请先完成本次弹射");return}window.GameRank?.open()};$("finishrank").onclick=()=>window.GameRank?.open();
 reset();requestAnimationFrame(loop);
 })();</script></body></html>
