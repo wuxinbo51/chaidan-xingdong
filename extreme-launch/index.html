@@ -10,7 +10,7 @@
 <div class="bottom"><button id="retry">↻ 重试本关</button><button id="next" class="gold" disabled>下一关 →</button><button id="sound" aria-label="声音开关">♪</button></div><div class="foot"><span>完美通关 <b id="perfect">0</b>/18</span><span>最高总分 <b id="best">0</b></span></div></main>
 <dialog id="selectdialog"><h2>选择关卡</h2><p>通关后自动解锁下一关。简单和挑战模式分别保存进度。</p><div id="levelgrid"></div><div class="row"><button id="closeselect">返回游戏</button></div></dialog>
 <dialog id="finish"><h2>第一大关完成！</h2><div id="finalscore"></div><p>完美通关 <b id="finalperfect"></b></p><div class="row"><button id="restart" class="gold">新一轮挑战</button><button id="finishrank">全服排行榜</button><button id="closefinish">返回</button></div></dialog>
-<script src="../global-rank/client.js?v=3"></script><script>function gameCore(){
+<script src="../global-rank/client.js?v=4"></script><script>function gameCore(){
 const X=28,E=332,TOP=24,BOT=326,R=7,DT=1/120,BASE=1.4,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const g=x=>({x,type:"gate"}),q=(x,type,y,more={})=>({x,type,y,...more});
 const levels=[
