@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08131f"><title>引力快递 · ORBIT COURIER</title><script src="../global-rank/client.js?v=2"></script><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070d16;color:#eef7ff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft Yahei",sans-serif}button{font:inherit;cursor:pointer}body{display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 15% 30%,#142b37 0,transparent 50%),#070d16}.shell{width:100%;max-width:520px;height:100%;max-height:1060px;position:relative;overflow:hidden;background:#0b1724;box-shadow:0 0 100px #0008;touch-action:none;user-select:none;-webkit-user-select:none}canvas{width:100%;height:100%;display:block;touch-action:none}.shell:before{content:"";position:absolute;inset:0 0 auto;height:195px;background:linear-gradient(#0b1c2bf5 55%,#0b1c2b00);pointer-events:none;z-index:1}.hud{z-index:2;position:absolute;top:max(22px,env(safe-area-inset-top));left:25px;right:25px;pointer-events:none}.brand{display:flex;justify-content:space-between;align-items:center}.wordmark{font-weight:800;font-size:15px;letter-spacing:2px}.tag{font-size:10px;letter-spacing:2px;color:#8cabbc;margin-top:6px}.edition{font-size:10px;color:#8ba5b7;border:1px solid #ffffff25;border-radius:20px;padding:6px 9px;letter-spacing:1px}.stats{display:flex;justify-content:space-between;margin-top:25px}.stat small{display:block;font-size:10px;color:#8ca7b9;letter-spacing:2px;margin-bottom:5px}.stat b{font-size:25px;font-variant-numeric:tabular-nums;font-weight:500}.stat b span{font-size:12px;color:#7b9aad}.progress{height:2px;background:#ffffff13;margin-top:17px}.progress i{display:block;background:#aaffb7;box-shadow:0 0 12px #aaffb7;transition:width .3s;width:0}.bottom{position:absolute;bottom:max(27px,env(safe-area-inset-bottom));left:22px;right:22px;pointer-events:none}.instruction{background:linear-gradient(100deg,#142b39ee,#11202eed);border:1px solid #84c9d72a;border-radius:16px;padding:17px 19px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(12px)}.finger{height:37px;width:37px;border-radius:50%;border:1px solid #b9ffd65c;display:grid;place-items:center;color:#bdffd6;font-size:19px}.instruction strong{display:block;font-size:14px;margin-bottom:5px}.instruction small{font-size:11px;color:#8fabbc}.bottomline{display:flex;justify-content:space-between;align-items:center;margin:12px 5px 0;font-size:10px;color:#67899e;letter-spacing:1px}.smallbutton{pointer-events:auto;color:#9ab5c5;background:none;border:0;padding:4px;font-size:11px}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:25px;background:#06101b6b;backdrop-filter:blur(7px);z-index:5}.overlay.hidden{display:none}.panel{width:100%;padding:29px 27px;border-radius:25px;background:linear-gradient(145deg,#1a3141ef,#0d1e2cf5);border:1px solid #8bc8e637;box-shadow:0 25px 75px #0005}.eyebrow{color:#a8edbf;font-size:10px;letter-spacing:3px}.panel h1{font-size:36px;letter-spacing:2px;margin:13px 0 9px}.panel p{font-size:13px;line-height:1.9;color:#a3bdcc;margin:0}.steps{display:flex;gap:8px;margin:25px 0}.step{flex:1;border:1px solid #ffffff12;border-radius:12px;background:#ffffff04;padding:13px 5px;text-align:center}.step .symbol{font-size:23px;color:#b2f5cb;display:block;margin-bottom:9px}.step b{font-size:12px;font-weight:500}.step small{display:block;color:#7595aa;font-size:10px;margin-top:5px}.primary{width:100%;background:#b8f6c7;color:#15291e;border:0;border-radius:12px;font-size:14px;font-weight:750;padding:16px;box-shadow:0 4px 25px #b8f6c715}.course-picker{display:grid;gap:7px;margin:17px 0}.course{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:9px 11px;color:#e7f5ff;background:#ffffff08;border:1px solid #ffffff15;border-radius:9px}.course[aria-pressed="true"]{background:#aaffb71b;border-color:#aaffb770}.course b{font-size:12px}.course small{font-size:10px;color:#9abac9}.course-num{color:#b7f6cc;font-size:11px}.steps{margin:16px 0}.panel h1{font-size:30px}.panel{max-height:100%;overflow:auto}.subnote{text-align:center;font-size:10px;color:#6d90a6;margin-top:15px}.resultnums{display:flex;gap:32px;margin:24px 0}.resultnums b{font-size:28px;font-weight:500}.resultnums small{font-size:10px;display:block;color:#83a3b8;margin-top:4px}.toast{position:absolute;top:31%;width:100%;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s;transform:translateY(-10px)}.toast.show{opacity:1}.toast strong{display:block;color:#c7ffd4;font-size:23px;letter-spacing:2px;text-shadow:0 2px 15px #000}.toast small{display:block;color:#a5c4d3;font-size:11px;margin-top:7px}.sound{position:absolute;right:22px;top:184px;border:1px solid #ffffff1c;color:#799cb1;font-size:11px;padding:7px 10px;border-radius:20px;background:#102130aa;z-index:2}.pauseNote{font-size:10px;color:#7595aa;text-align:center;margin:15px 0 0}@media(min-width:700px){.shell{height:94vh;border:1px solid #294252;border-radius:27px}.shell:after{content:'';pointer-events:none;position:absolute;inset:0;border-radius:27px;box-shadow:inset 0 0 65px #040d1866}}
+@media(max-height:640px){.overlay{padding:15px}.panel{padding:20px}.panel h1{font-size:24px}.steps{margin:10px 0}.step{padding:8px 4px}.step small{display:none}.course-picker{margin:12px 0}}
+.course[data-course="3"]{border-color:#e8ad6377;background:#ffc27012}.course[data-course="3"][aria-pressed="true"]{background:#ffc27031;border-color:#ffce8c}.overlay,.panel{touch-action:pan-y}.panel .smallbutton{margin-top:8px}.embedded-mission{position:absolute;inset:0;z-index:12;width:100%;height:100%;border:0;background:#0b1528}
+.mission-objective{margin-top:8px;padding:7px 10px;border-left:3px solid #ffcb69;background:#191f2ce8;border-radius:5px;color:#ffe4a5;font-size:12px;font-weight:700;line-height:1.35}.mission-objective[hidden]{display:none}
+.flight-score{display:flex;justify-content:space-between;gap:8px;margin:0 0 10px;padding:9px 11px;background:#263548;border:1px solid #ffd08c50;border-radius:9px;color:#ffdda4}.flight-ranking{margin-bottom:12px;color:#bdd8eb;font-size:12px}.flight-ranking summary{cursor:pointer;padding:4px 0}.flight-ranking ol{max-height:135px;overflow:auto;padding-left:24px}
+</style></head><body><main class="shell"><canvas id="game" aria-label="引力快递游戏区域，按住绕圈，松手飞出"></canvas><div class="hud"><div class="brand"><div><div class="wordmark">✦ 引力快递</div><div class="tag">ORBIT COURIER</div></div><span class="edition" id="edition">基础航线</span></div><div class="stats"><div class="stat"><small>投递进度</small><b id="station">01 <span>/ 08</span></b></div><div class="stat"><small>飞行用时</small><b id="timer">00.0<span>s</span></b></div><div class="stat"><small>最佳纪录</small><b id="best">—</b></div></div><div class="progress"><i id="progress"></i></div><div id="missionObjective" class="mission-objective" hidden></div></div><button class="sound" id="sound" aria-label="切换音效">音效：开</button><div class="toast" id="toast"><strong></strong><small></small></div><div class="bottom"><div class="instruction"><div class="finger" id="inputIcon">◎</div><div><strong id="hint">按住屏幕，准备出发</strong><small id="subhint">松开时沿虚线飞出 · 再按住接住下一站</small></div></div><div class="bottomline"><span>手机长按 · 电脑空格 / 鼠标</span><div><button class="smallbutton" id="routes">换航线</button> <button class="smallbutton" id="restart">重试 ↻</button></div></div></div><div class="overlay" id="overlay"><section class="panel" id="panel"></section></div></main><script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+let W=440,H=800,dpr=1,cam=0,last=0,mode='menu',held=false,engaged=false,elapsed=0,flightTime=0,index=0,ship={},particles=[],trail=[],releases=0,skips=0,toastLeft=0,soundOn=true,audioCtx,best=0,paused=false;
+const expeditionIndex=3;
+const expeditionKey='orbitCourierRankedBest';
+const routeChallenges=[
+  {title:'碎石逃生',challenge:0,brief:'穿过六排碎石拿 1 份补给。抢到两颗星标，再多拿 1 份。'},
+  {title:'月背降落',challenge:1,brief:'先松手下降，看到「按住减速」就按住，速度变绿后松手，轻轻落到平台。零补给三星着陆，可赚一份补给给最后一关。'},
+  {title:'舱门投递',challenge:2,brief:'看准移动舱门，送进三件货。补给可以预览舱门移动方向。'}
+];
+const sectorTemplates=[
+  {title:'舱门试航',x:[126,120,325,310,145,245,278],gate:true,boostAfter:[3]},
+  {title:'跃迁货舱',brief:'穿过紫色传送门自动装上激光。取货后 9 秒内送达，激光会清除一块挡路碎石。',x:[130,105,155,295,145,320,224],mechanic:'portal'},
+  {title:'弹射走廊',brief:'碰青色反弹板会加速转向，顺势取货。取货后有 8 秒冲到终点。',x:[270,150,300,169,312,125,238],mechanic:'reflector'},
+  {title:'碎石急件',brief:'飞过金色激光道具，自动清掉前方碎石，再去抢急件。拿到后须在 7.5 秒内送到终点。',x:[126,118,321,312,163,293,213],mechanic:'urgent',boostAfter:[3,5]},
+  {title:'漂流救援',brief:'开局已装好牵引器。飞进救生舱的蓝色大圈就能接住，之后有 11 秒借喷流送达。',x:[126,113,325,300,140,305,245],mechanic:'rescue',moving:[3,5]},
+  {title:'脉冲双门',brief:'宽口一直开放。金色窄门会开合，虚线变红时先绕一圈。',x:[126,120,325,310,145,245,278],mechanic:'doubleGate',boostAfter:[4]},
+  {title:'侧风峡谷',brief:'取快递、借侧风跳站，10 秒内接入收货站。紫色脉冲炮可自动清障。',mechanic:'wind',x:[126,118,314,294,180,319,240],moving:[3,5],boostAfter:[3,5]}
+];
+const courses = [
+  {title:'基础航线', detail:'找准松手时机，练习连续接力', key:'orbitCourierBest',
+   x:[135,305,140,310,155,315,125,270], y:[0,-235,-480,-735,-990,-1235,-1480,-1740]},
+  {title:'喷流捷径', detail:'飞穿金色喷流环，瞬间加速', key:'orbitCourierBoostBest',
+   x:[110,330,180,90,305,335,115,275], y:[0,-270,-490,-730,-1000,-1240,-1490,-1750],
+   boostAfter:[0,2,4,6]},
+  {title:'漂移信标', detail:'跟着移动光圈的节奏，提前出手', key:'orbitCourierDriftBest',
+   x:[135,290,155,295,155,295,140,260], y:[0,-235,-480,-735,-990,-1235,-1480,-1740],
+   moving:[1,3,5,6]},
+  {title:'深空长途投递', detail:'十段航程 · 引力接力、闪避、降落、投递', key:expeditionKey}
+];
+let courseIndex=0, anchors=[], boosts=[], boostsHit=0;
+let expedition=null, gates=[], cargo=null, portal=null, reflector=null, hazards=[], wind=null, grazes=0;
+const inExpedition=()=>courseIndex===expeditionIndex&&expedition!==null;
+
+function makeExpedition() {
+  const [trial,warp,bounce,urgent,rescue,gates,wind]=sectorTemplates;
+  const stages=[trial,gates,routeChallenges[0],urgent,rescue,warp,bounce,wind,routeChallenges[1],routeChallenges[2]];
+  const sectors=stages.map((sector,i)=>{
+    if(sector.challenge!==undefined)return {...sector,layout:Math.floor(Math.random()*3)};
+    const mirrored=i>0&&Math.random()<.5;
+    return {...sector,mirrored,x:sector.x.map(x=>mirrored?440-x:x),y:sector.x.map((_,j)=>-225*j)};
+  });
+  return {sectors, sector:0, time:0, cargo:0, grazes:0, retries:0, challengeStars:0,supplies:0};
+}
+
+const gearTypes={
+  magnet:{name:'牵引器',icon:'◎',color:'#8ce9ff',tip:'靠近救生舱时自动牵引'},
+  shield:{name:'护甲',icon:'⬡',color:'#83d9ff',tip:'自动抵挡一次碎石撞击'},
+  laser:{name:'激光',icon:'ϟ',color:'#ffeb8a',tip:'自动击碎前方一块碎石'},
+  cannon:{name:'脉冲炮',icon:'✦',color:'#dcaeff',tip:'自动清除目标周围的碎石'}
+};
+let gearPickup=null, gear=null, armorUntil=0, shot=null;
+
+function configureExpeditionObjects(course) {
+  gearPickup=null;
+  gear=null;
+  armorUntil=0;
+  shot=null;
+  gates=[];
+  portal=null;
+  reflector=null;
+  hazards=[];
+  wind=null;
+  if(!inExpedition()){cargo=null;return}
+  const mirror=x=>course.mirrored?440-x:x;
+  const opening=(left,right)=>[mirror(left),mirror(right)].sort((a,b)=>a-b);
+  if(course.gate){
+    gates=[{y:-154,safe:opening(38,189),shortcut:opening(210,278)}];
+    cargo={x:244,y:-154,picked:false};
+    return;
+  }
+  if(course.mechanic==='doubleGate'){
+    gates=[
+      {y:-92,safe:opening(38,192),shortcut:opening(198,248)},
+      {y:-162,safe:opening(38,192),shortcut:opening(232,282),pulse:true}
+    ];
+    cargo={x:mirror(257),y:-162,picked:false};
+    return;
+  }
+  if(course.mechanic==='rescue'){
+    gear='magnet';
+    boosts.push({x:mirror(283),y:-345,used:false});
+    hazards=[{x:mirror(265),y:-1035,radius:26,sweep:course.mirrored?-38:38}];
+    cargo={x:mirror(230),baseX:mirror(230),y:-204,picked:false,kind:'rescue',limit:11};
+    return;
+  }
+  if(course.mechanic==='urgent'){
+    gearPickup={type:'laser',x:mirror(198),y:-50};
+    cargo={x:mirror(245),y:-168,picked:false,kind:'urgent',deadline:null,expired:false};
+    hazards=[{x:mirror(255),y:-139,radius:33,sweep:course.mirrored?-63:63}];
+    boosts.push({x:mirror(289),y:-302,used:false});
+    return;
+  }
+  if(course.mechanic==='portal'){
+    portal={entry:{x:mirror(235),y:-117},exit:{x:mirror(255),y:-524},used:false};
+    cargo={x:mirror(272),y:-588,picked:false,kind:'warp',limit:9};
+    hazards=[{x:mirror(235),y:-846,radius:27,sweep:course.mirrored?-48:48}];
+    return;
+  }
+  if(course.mechanic==='reflector'){
+    reflector={x:mirror(23),top:-540,bottom:-330};
+    cargo={x:mirror(90),y:-552,picked:false,kind:'bounce',limit:8};
+    boosts.push({x:cargo.x,y:cargo.y,used:false});
+    return;
+  }
+  if(course.mechanic==='wind'){
+    const [left,right]=opening(192,321);
+    wind={left,right,top:-371,bottom:-103,force:course.mirrored?-135:135};
+    gearPickup={type:'cannon',x:mirror(199),y:-77};
+    hazards=[{x:mirror(274),y:-242,radius:25,sweep:18},{x:mirror(304),y:-304,radius:24,sweep:-18}];
+    if(course.mirrored)for(const rock of hazards)rock.sweep*=-1;
+    hazards.push({x:mirror(273),y:-1230,radius:29,sweep:course.mirrored?-56:56});
+    cargo={x:mirror(256),y:-274,picked:false,kind:'parcel',limit:10,delivered:false};
+    return;
+  }
+  const first=anchors[0], target=anchors[2];
+  cargo={x:(first.x+target.x)/2,y:(first.y+target.y)/2,picked:false};
+}
+
+function gateAllows(gate,x,time=elapsed) {
+  const openings=gate.pulse&&time%2.8>=1.55?[gate.safe]:[gate.safe,gate.shortcut];
+  return openings.some(([left,right])=>x>left+7&&x<right-7);
+}
+
+function reflectorHit(x,y,dx,dy) {
+  if(!reflector||Math.abs(dx)<.01)return null;
+  const direction=reflector.x<220?-1:1;
+  if(dx*direction<=0)return null;
+  const distance=(reflector.x-x)/dx;
+  if(distance<0)return null;
+  const hitY=y+dy*distance;
+  return hitY>=reflector.top&&hitY<=reflector.bottom?{distance,y:hitY}:null;
+}
+
+function flyThroughPortal() {
+  if(!portal||portal.used||Math.hypot(ship.x-portal.entry.x,ship.y-portal.entry.y)>31)return;
+  portal.used=true;
+  gear='laser';
+  const target=anchors[3];
+  const dx=target.x-portal.exit.x,dy=target.y-portal.exit.y;
+  const length=Math.hypot(dx,dy);
+  const speed=Math.max(345,Math.hypot(ship.vx,ship.vy));
+  ship.x=portal.exit.x;
+  cam+=portal.exit.y-ship.y;
+  ship.y=portal.exit.y;
+  ship.vx=dx/length*speed;
+  ship.vy=dy/length*speed;
+  trail=[];
+  burst(portal.entry.x,portal.entry.y,'#b99cff');
+  burst(ship.x,ship.y,'#b99cff',24);
+  beep(670,.2);
+  showToast('跃迁成功 · 激光已装载','接住前方信标，激光会自动清障一次');
+}
+
+function windAcceleration(x,y){
+  return wind&&x>wind.left&&x<wind.right&&y>wind.top&&y<wind.bottom?wind.force:0;
+}
+
+function hazardX(rock,time){
+  return rock.x+rock.sweep*Math.sin(time*2.65);
+}
+
+function hitsMovingRock(x,y,time){
+  return hazards.some(rock=>Math.hypot(x-hazardX(rock,time),y-rock.y)<rock.radius+9);
+}
+
+function interferencePreview(dx,dy){
+  if(!wind&&!hazards.length)return null;
+  const speed=launchSpeed(), interval=1/40;
+  let x=ship.x, y=ship.y, vx=dx*speed, vy=dy*speed;
+  const points=[];
+  let aligned=false, blocked=false, cargoAhead=false;
+  for(let i=1;i<=82;i++){
+    vx+=windAcceleration(x,y)*interval;
+    x+=vx*interval;
+    y+=vy*interval;
+    if(x<8||x>432)break;
+    if(i%3===0||i===1)points.push({x,y});
+    const arrival=elapsed+i*interval;
+    if(hitsMovingRock(x,y,arrival)){blocked=true;break}
+    if(cargo&&!cargo.picked&&Math.hypot(cargo.x-x,cargo.y-y)<cargoPickupRadius()-6)cargoAhead=true;
+    for(let j=index+1;j<anchors.length;j++){
+      const anchor=anchors[j];
+      const targetX=anchor.moves?anchor.baseX+31*Math.sin(arrival*1.85+j*1.2):anchor.x;
+      if(Math.hypot(x-targetX,y-anchor.y)<74){aligned=true;break}
+    }
+    if(aligned)break;
+  }
+  return {points,aligned,blocked,cargoAhead};
+}
+
+function absorbRockHit(){
+  if(elapsed<armorUntil)return true;
+  if(gear!=='shield')return false;
+  gear=null;
+  armorUntil=elapsed+.6;
+  burst(ship.x,ship.y,'#83d9ff',24);
+  showToast('护甲挡住了撞击','继续飞行');
+  return true;
+}
+
+function updateGear(){
+  if(gearPickup&&Math.hypot(ship.x-gearPickup.x,ship.y-gearPickup.y)<43){
+    gear=gearPickup.type;
+    gearPickup=null;
+    showToast('拾取'+gearTypes[gear].name,gearTypes[gear].tip);
+  }
+  if(gear!=='laser'&&gear!=='cannon')return;
+  const speed=Math.hypot(ship.vx,ship.vy);
+  if(!speed)return;
+  const dx=ship.vx/speed,dy=ship.vy/speed;
+  const target=hazards.find(rock=>{
+    const x=hazardX(rock,elapsed)-ship.x,y=rock.y-ship.y;
+    const ahead=x*dx+y*dy;
+    return ahead>0&&ahead<155&&Math.abs(x*dy-y*dx)<rock.radius+26;
+  });
+  if(!target)return;
+  const x=hazardX(target,elapsed),y=target.y;
+  const type=gear;
+  gear=null;
+  shot={fromX:ship.x,fromY:ship.y,x,y,type,startedAt:elapsed,until:elapsed+.24};
+  hazards=hazards.filter(rock=>{
+    const destroy=rock===target||(type==='cannon'&&Math.hypot(hazardX(rock,elapsed)-x,rock.y-y)<96);
+    if(destroy)burst(hazardX(rock,elapsed),rock.y,gearTypes[type].color,22);
+    return !destroy;
+  });
+  beep(690,.15);
+  showToast(gearTypes[type].name+'已发射','前方碎石已清除');
+}
+
+function cargoPickupRadius(){
+  if(cargo?.kind==='rescue')return gear==='magnet'?94:38;
+  return cargo?.kind==='parcel'?44:32;
+}
+
+function checkExpeditionObjects(oldX,oldY) {
+  updateGear();
+  if(hitsMovingRock(ship.x,ship.y,elapsed)&&!absorbRockHit()){
+    finish(false,'撞到横移碎石。等红色碎石移开，或沿外侧信标绕过去。');
+    return;
+  }
+  const bounce=reflectorHit(oldX,oldY,ship.x-oldX,ship.y-oldY);
+  if(bounce&&bounce.distance<=1){
+    reflector.used=true;
+    ship.x=2*reflector.x-ship.x;
+    ship.vx=-ship.vx*1.22;
+    ship.vy*=1.22;
+    burst(reflector.x,bounce.y,'#84f2ff',15);
+    beep(580,.12);
+    showToast('反弹加速','保持按住，接住远处信标');
+  }
+  flyThroughPortal();
+  for(const gate of gates){
+    if(oldY===ship.y||(oldY-gate.y)*(ship.y-gate.y)>0)continue;
+    const fraction=(gate.y-oldY)/(ship.y-oldY);
+    const x=oldX+(ship.x-oldX)*fraction;
+    if(!gateAllows(gate,x)){
+      finish(false,'撞到了舱门。走青色宽口，或让虚线同时对准金色开口。');
+      return;
+    }
+  }
+  if(!cargo||cargo.picked||Math.hypot(ship.x-cargo.x,ship.y-cargo.y)>=cargoPickupRadius())return;
+  cargo.picked=true;
+  if(cargo.limit) cargo.deadline=elapsed+cargo.limit;
+  const towed=cargo.kind==='rescue'&&gear==='magnet';
+  if(towed)gear=null;
+  burst(cargo.x,cargo.y,'#ffd685',22);
+  beep(785,.14);
+  if(cargo.kind==='urgent'){
+    cargo.deadline=elapsed+7.5;
+    showToast('急件已装载','7.5 秒内送达 · 橙色喷流可加速');
+  }else if(cargo.kind==='parcel'){
+    showToast('快递已装载','10 秒内跳站并抵达金色收货站');
+  }else if(cargo.kind==='rescue'){
+    showToast(towed?'牵引成功 · 救生舱已接住':'救生舱已接住','借喷流或跳站，11 秒内抵达终点');
+  }else{
+    showToast('货物到手',cargo.limit?cargo.limit+' 秒内送往终点':'继续飞，送到本段终点');
+  }
+}
+
+function updateMission() {
+  if(!cargo)return;
+  if(cargo.kind==='rescue'&&!cargo.picked){
+    cargo.x=cargo.baseX+37*Math.sin(elapsed*2.1);
+  }
+  if(cargo.deadline===null||cargo.deadline===undefined||cargo.expired)return;
+  const remaining=cargo.deadline-elapsed;
+  if(remaining<=0){
+    cargo.expired=true;
+    finish(false,'超时，本次送货还差 '+(anchors.length-1-index)+' 站。试试越过一座近信标，直接接住远处的信标。');
+  }
+}
+
+function drawExpeditionObjects() {
+  if(gearPickup){
+    const item=gearTypes[gearPickup.type];
+    circle(gearPickup.x,gearPickup.y,20,'#172c46',item.color);
+    textAt(item.icon,gearPickup.x,gearPickup.y+6,21,item.color);
+    textAt(item.name,gearPickup.x,gearPickup.y+38,12,item.color);
+  }
+  if(gear){
+    const item=gearTypes[gear];
+    circle(ship.x,ship.y,24,null,item.color);
+    textAt(item.name+' · 自动',ship.x,ship.y+40,11,item.color);
+  }
+  if(shot&&elapsed<shot.until){
+    ctx.strokeStyle=gearTypes[shot.type].color;
+    ctx.lineWidth=shot.type==='laser'?5:9;
+    ctx.beginPath();
+    ctx.moveTo(shot.fromX,shot.fromY);
+    ctx.lineTo(shot.x,shot.y);
+    ctx.stroke();
+    if(shot.type==='cannon'){
+      const progress=(elapsed-shot.startedAt)/(shot.until-shot.startedAt);
+      const radius=96*Math.max(0,Math.min(1,progress));
+      if(radius>0)circle(shot.x,shot.y,radius,null,ctx.strokeStyle);
+    }
+    ctx.lineWidth=1;
+  }
+  if(wind){
+    ctx.fillStyle='#48cbd020';
+    ctx.fillRect(wind.left,wind.top,wind.right-wind.left,wind.bottom-wind.top);
+    ctx.strokeStyle='#79eef19a';
+    ctx.strokeRect(wind.left,wind.top,wind.right-wind.left,wind.bottom-wind.top);
+    const mid=(wind.left+wind.right)/2;
+    for(let y=wind.top+36;y<wind.bottom;y+=38){
+      const drift=(elapsed*105)%32-16;
+      textAt(wind.force>0?'› › ›':'‹ ‹ ‹',mid+Math.sign(wind.force)*drift,y,21,'#93f7e1');
+    }
+    textAt('侧风带',mid,wind.bottom+24,11,'#93f7e1');
+  }
+  for(const rock of hazards){
+    const x=hazardX(rock,elapsed);
+    ctx.fillStyle='#f8878345';
+    ctx.fillRect(rock.x-Math.abs(rock.sweep),rock.y,Math.abs(rock.sweep)*2,2);
+    circle(x,rock.y,rock.radius,'#873d4c','#ffc1a8');
+    circle(x-7,rock.y-6,8,'#c77670');
+    circle(x+10,rock.y+9,6,'#683646');
+    textAt('横移碎石',x,rock.y-43,11,'#ffc1a8');
+  }
+  if(portal){
+    for(const [point,label] of [[portal.entry,'传送入口'],[portal.exit,'传送出口']]){
+      const color=portal.used?'#ac94df50':'#c3a4ff';
+      ctx.lineWidth=2;
+      circle(point.x,point.y,31,'#744ca331',color);
+      circle(point.x,point.y,23,null,color);
+      textAt('↟',point.x,point.y+6,22,color);
+      textAt(label,point.x,point.y+46,11,color);
+    }
+  }
+  if(reflector){
+    ctx.fillStyle='#399ab580';
+    ctx.fillRect(reflector.x-5,reflector.top,10,reflector.bottom-reflector.top);
+    ctx.fillStyle='#9bf4ff';
+    ctx.fillRect(reflector.x-1,reflector.top,2,reflector.bottom-reflector.top);
+    const side=reflector.x<220?1:-1;
+    for(let y=reflector.top+23;y<reflector.bottom;y+=34){
+      textAt(side>0?'»':'«',reflector.x+side*17,y,16,'#9bf4ff');
+    }
+    textAt('反弹板',reflector.x+side*32,reflector.bottom+18,11,'#9bf4ff');
+  }
+  for(const gate of gates){
+    const closed=gate.pulse&&elapsed%2.8>=1.55;
+    const openings=[gate.safe,gate.shortcut].sort((a,b)=>a[0]-b[0]);
+    if(closed){
+      ctx.fillStyle='#ad5059';
+      ctx.fillRect(gate.shortcut[0],gate.y-7,gate.shortcut[1]-gate.shortcut[0],14);
+    }
+    const [first,second]=openings;
+    for(const [from,to] of [[0,first[0]],[first[1],second[0]],[second[1],W]]){
+      ctx.fillStyle='#744d56';
+      ctx.fillRect(from,gate.y-7,to-from,14);
+      ctx.fillStyle='#ef9e91';
+      ctx.fillRect(from,gate.y-1,to-from,2);
+    }
+    const safeCenter=(gate.safe[0]+gate.safe[1])/2;
+    const shortcutCenter=(gate.shortcut[0]+gate.shortcut[1])/2;
+    textAt('宽路',safeCenter,gate.y+26,11,'#94ebdb');
+    textAt(gate.pulse?(closed?'捷径关闭':'捷径开放'):gates.length>1?'连穿两门':'捷径',shortcutCenter,gate.y+26,11,closed?'#ff9a8b':'#ffcf8b');
+  }
+  if(cargo?.kind==='parcel'){
+    const destination=anchors.at(-1);
+    textAt(cargo.picked?'收货站 · 携带快递接入':'收货站 · 先取快递',
+      destination.x,destination.y-42,12,'#ffe4a5');
+    if(cargo.picked&&!cargo.delivered)textAt('▣ 快递在船上',ship.x,ship.y-26,12,'#ffe4a5');
+  }
+  if(cargo&&!cargo.picked){
+    ctx.lineWidth=1;
+    if(cargo.kind==='rescue'){
+      if(gear==='magnet'){
+        circle(cargo.x,cargo.y,cargoPickupRadius(),'#78dfff13','#8ce9ff');
+        textAt('飞进蓝圈 · 自动救援',cargo.x,cargo.y-32,14,'#a4efff');
+      }
+      ctx.fillStyle='#f1b88455';
+      ctx.fillRect(cargo.baseX-37,cargo.y,74,1);
+    }
+    if(cargo.kind==='parcel'){
+      ctx.save();
+      ctx.shadowColor='#ffb941';
+      ctx.shadowBlur=19;
+      circle(cargo.x,cargo.y,27,'#ffca68','#fff1bf');
+      ctx.restore();
+      ctx.fillStyle='#745018';
+      ctx.fillRect(cargo.x-14,cargo.y-10,28,21);
+      ctx.fillStyle='#fff4bc';
+      ctx.fillRect(cargo.x-2,cargo.y-10,4,21);
+      circle(cargo.x,cargo.y,34+4*Math.sin(elapsed*6),null,'#ffdc8dac');
+      textAt('必拿 · 快递箱',cargo.x,cargo.y+55,14,'#ffe4a5');
+    }else{
+      circle(cargo.x,cargo.y,16,'#ffc06e26','#f8cf88');
+      textAt(cargo.kind==='rescue'?'✚':cargo.kind==='urgent'?'◷':'◆',cargo.x,cargo.y+5,14,'#ffe4a5');
+    }
+    if(cargo.kind&&cargo.kind!=='parcel')textAt(({rescue:'救生舱',warp:'跃迁货物',bounce:'反弹货物',urgent:'急件 · 7.5 秒'})[cargo.kind],cargo.x,cargo.y+34,11,'#ffe4a5');
+  }
+}
+
+function clearGateOnLaunch(dx,dy) {
+  if(Math.abs(dy)<.01)return true;
+  return gates.every(gate=>{
+    const distance=(gate.y-ship.y)/dy;
+    return distance<=0||distance>(gate.pulse?400:245)||gateAllows(gate,ship.x+dx*distance,elapsed+distance/launchSpeed());
+  });
+}
+
+function grazeReady() {
+  return inExpedition()&&ship.attached&&ship.caughtAt!==undefined&&elapsed-ship.caughtAt<=.28;
+}
+
+function launchSpeed() {
+  return grazeReady()?Math.min(500,Math.max(285,ship.entrySpeed*1.05)):245;
+}
+
+let missionFrame=null;
+
+const offlineMission="\u003c!doctype html>\n\u003chtml lang=\"zh-CN\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\u003cmeta name=\"theme-color\" content=\"#0b1528\">\u003ctitle>特种任务 · 引力快递\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}canvas,button{-webkit-tap-highlight-color:transparent}body{margin:0;background:#080e19;color:#f0f5ff;font:15px Inter,\"Microsoft YaHei\",sans-serif}button,a{font:inherit;color:inherit}button{cursor:pointer}.app{width:min(100%,520px);min-height:100dvh;margin:auto;background:radial-gradient(ellipse at 80% 5%,#233756,#0b1528 58%);padding:22px 19px}.bar{display:flex;justify-content:space-between;align-items:center}.bar a{font-size:13px;color:#b3c2d6}.brand{letter-spacing:.12em;color:#ffd08c;font-weight:700;font-size:12px}.title{font-size:33px;margin:20px 0 7px}.lead{color:#a9bad1;margin:0 0 19px;line-height:1.5}.cards{display:grid;gap:11px}.card{display:grid;grid-template-columns:50px 1fr auto;gap:11px;align-items:center;text-align:left;width:100%;padding:15px 13px;border-radius:15px;border:1px solid #c3d9ff33;background:#10213a;color:#f7f9ff}.card b,.card small{display:block}.card small{color:#b4c6dc;margin-top:6px;line-height:1.4}.card i{font-style:normal;font-size:28px;color:var(--accent);text-align:center}.card em{font-size:13px;color:var(--accent);font-style:normal}.hud{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:17px 0 8px}.hud strong{font-size:21px}.hud span{color:#ffce8a;text-align:right;font-variant-numeric:tabular-nums}.scene{touch-action:none;position:relative;border:1px solid #7494bf55;border-radius:17px;overflow:hidden;background:#0a1527}.scene canvas{width:100%;height:min(58dvh,600px);display:block;touch-action:none}.cover{position:absolute;inset:0;background:#10192cda;display:grid;align-content:center;text-align:center;gap:12px;padding:21px}.cover strong{font-size:25px}.cover p{line-height:1.6;color:#d7e3f1;margin:0}.primary{border:0;border-radius:11px;padding:12px 18px;background:#ffd08c;color:#292017;font-weight:750;min-height:43px}.controls{margin:10px 0 0;display:flex;gap:9px;align-items:center}.control{flex:1;min-height:48px;touch-action:none}.control[data-held=\"true\"]{background:#fff0c2;box-shadow:inset 0 0 0 2px #b97729}.secondary{background:transparent;border:1px solid #bcd7ff40;border-radius:10px;padding:11px}.help{color:#b4c6dc;font-size:12px;line-height:1.5;margin:9px 0}.cover[hidden],[hidden]{display:none!important}.grade{color:#ffd08c;letter-spacing:.3em}\n.landing-steps{margin:0;padding-left:24px;text-align:left;color:#e0ebf8;font-size:14px;line-height:1.55}.landing-steps li+li{margin-top:8px}.landing-steps li::marker{color:#ffd08c;font-weight:700}@media(max-height:700px){.cover{gap:9px;padding:17px}.cover strong{font-size:21px}.cover p,.landing-steps{font-size:13px}}\n\u003c/style>\u003c/head>\u003cbody>\u003cmain class=\"app\">\n\u003cheader class=\"bar\">\u003cspan class=\"brand\" id=\"flightHeader\">✦ 引力快递\u003c/span>\u003ca id=\"returnLink\" href=\"#\" onclick=\"parent.closeMissionFrame();return false\">返回航线\u003c/a>\u003cbutton id=\"exitFlight\" class=\"secondary\" hidden>结束航程\u003c/button>\u003c/header>\n\u003csection id=\"menu\">\u003ch1 class=\"title\">特种任务\u003c/h1>\u003cp class=\"lead\">三种驾驶挑战。选一关直接玩，每关都能独立重试。\u003c/p>\u003cdiv class=\"cards\" id=\"cards\">\u003c/div>\u003c/section>\n\u003csection id=\"play\" hidden>\u003cdiv class=\"hud\">\u003cstrong id=\"name\">\u003c/strong>\u003cspan id=\"stat\">\u003c/span>\u003c/div>\n\u003cdiv class=\"scene\" id=\"scene\">\u003ccanvas id=\"canvas\" aria-label=\"特种任务飞行画面\">\u003c/canvas>\u003cdiv class=\"cover\" id=\"cover\">\u003c/div>\u003c/div>\n\u003cdiv class=\"controls\">\u003cbutton id=\"control\" class=\"primary control\">\u003c/button>\u003cbutton id=\"menuButton\" class=\"secondary\">换任务\u003c/button>\u003c/div>\u003cp class=\"help\" id=\"help\">\u003c/p>\u003c/section>\n\u003c/main>\u003cscript>const byId = id => document.getElementById(id);\nconst canvas = byId('canvas');\nconst ctx = canvas.getContext('2d');\nconst W = 400, H = 520;\nconst clamp = (value, low, high) => Math.min(high, Math.max(low, value));\nconst palette = {gold:'#ffd08c', cyan:'#7ce8fb', green:'#aaf2c3', red:'#fb888b'};\nconst missions = [\n  {name:'碎石逃生', icon:'◇', accent:palette.cyan,\n   description:'在碎石雨里左右闪避，活着穿出去。',\n   control:'按住往左 · 松开往右',\n   help:'飞船自动前进。看下一排的缺口，穿过后再换边。'},\n  {name:'月背降落', icon:'▼', accent:palette.green,\n   description:'用有限燃料减速，轻轻落到平台上。',\n   control:'按住这里减速 · 松开继续下降',\n   help:'让飞船轻轻落到绿色平台。先松手下降，看到「按住减速」再按住。速度变绿后松手，快了再按。'},\n  {name:'舱门投递', icon:'↗', accent:palette.gold,\n   description:'瞄准移动闸门，一发把货舱送进去。',\n   control:'点一下发射',\n   help:'每轮只有一枚货舱。闸门会移动，给飞行留出提前量。'}\n];\n\nconst params = new URLSearchParams(window.orbitOfflineParams);\nconst stageId = params.has('stage') ? Number(params.get('stage')) : -1;\nconst campaign = window.parent !== window && Number.isInteger(stageId) && stageId >= 0 && stageId \u003c missions.length;\nconst stageLayout = clamp(Math.floor(Number(params.get('layout')) || 0), 0, 2);\nconst rowCount = campaign ? 6 : 12;\nconst canSupply = campaign && stageId > 0 && Number(params.get('supplies')) > 0;\nlet supplyUsed = false;\nconst doorRounds = () => campaign ? 3 : 5;\nlet mission = 0, status = 'menu', inputOwner = null, state, previous = 0;\nconst held = () => inputOwner !== null;\nconst recordKey = index => 'orbitSpecialStars' + index;\nfunction readRecord(index) {\n  try { return Number(localStorage.getItem(recordKey(index))) || 0; }\n  catch { return 0; }\n}\n\nfunction menu() {\n  status = 'menu';\n  inputOwner = null;\n  byId('menu').hidden = false;\n  byId('play').hidden = true;\n  byId('cards').replaceChildren();\n  missions.forEach((item, index) => {\n    const button = document.createElement('button');\n    button.className = 'card';\n    button.style.setProperty('--accent', item.accent);\n    const stars = readRecord(index);\n    button.innerHTML = '\u003ci aria-hidden=\"true\">'+item.icon+'\u003c/i>\u003cspan>\u003cb>'+item.name+'\u003c/b>\u003csmall>'+item.description+'\u003c/small>\u003c/span>\u003cem>'+('★'.repeat(stars) || '试玩 →')+'\u003c/em>';\n    button.onclick = () => prepare(index);\n    byId('cards').append(button);\n  });\n}\n\nfunction prepare(index) {\n  mission = index;\n  supplyUsed = false;\n  byId('menu').hidden = true;\n  byId('play').hidden = false;\n  byId('name').textContent = missions[index].name;\n  byId('control').textContent = missions[index].control;\n  const help = campaign && index === 2 ? '三发必须全部命中。漏掉一发就重试本关。补给可开启舱门预瞄。' : missions[index].help;\n  byId('help').textContent = help + '　电脑可用空格。';\n  reset();\n  status = 'ready';\n  showCover(index===1?'把飞船轻轻落下来':missions[index].name,\n    index===1?'目标：慢慢落到绿色平台上。':help,index===1?'明白了，开始降落':'开始任务',start);\n  if(index===1){\n    const steps=document.createElement('ol');\n    steps.className='landing-steps';\n    for(const text of [\n      '先松手，让飞船自己下降。',\n      '看到「按住减速」，按住底部大按钮。',\n      '速度变绿就松手，落到平台即成功。'\n    ]){\n      const item=document.createElement('li');\n      item.textContent=text;\n      steps.append(item);\n    }\n    byId('cover').insertBefore(steps,byId('cover').lastElementChild);\n  }\n  if(canSupply){\n    const supply=document.createElement('button');\n    supply.className='secondary';\n    supply.textContent=index===1?'用 1 份补给：多 1.2 秒燃料':'用 1 份补给：开启舱门预瞄';\n    supply.onclick=()=>{\n      supplyUsed=true;\n      if(mission===1)state.fuel+=1.2;\n      start();\n    };\n    byId('cover').append(supply);\n  }\n  resize();\n}\n\nconst slalomPatterns = [\n  [200,280,156,236,114,205,289,165,243,122,216,281],\n  [205,120,238,301,194,118,206,292,190,118,228,280],\n  [181,269,307,190,113,213,285,174,247,299,177,116]\n];\nlet lastSlalomPattern = -1, lastLandingLayout = -1, lastDoorLayout = -1;\nfunction nextLayout(previousIndex, count) {\n  return (previousIndex + 1 + Math.floor(Math.random() * (count - 1))) % count;\n}\n\nfunction reset() {\n  inputOwner = null;\n  if (mission === 0) {\n    lastSlalomPattern = campaign ? stageLayout : nextLayout(lastSlalomPattern, slalomPatterns.length);\n    state = {time:0, x:200, passed:0, bonuses:0, rows:slalomPatterns[lastSlalomPattern].slice(0,rowCount).map((center, i) =>\n      ({center, at:1.7+i*1.46, half: i \u003c 4 ? 72 : i \u003c 8 ? 62 : 54,\n        sway:i%3===2 ? 20 : 0, bonus:i%3===2}))};\n  } else if (mission === 1) {\n    lastLandingLayout = campaign ? stageLayout : nextLayout(lastLandingLayout, 3);\n    const layouts = [\n      {gravity:66, fuel:2.9, moving:false},\n      {gravity:58, fuel:2.9, moving:true},\n      {gravity:76, fuel:3.2, moving:false}\n    ];\n    state = {time:0, y:65, speed:12, ...layouts[lastLandingLayout]};\n    if(campaign)state.fuel-=.35;\n  } else {\n    lastDoorLayout = campaign ? stageLayout : nextLayout(lastDoorLayout, 3);\n    state = {time:0, round:0, hits:0, shot:null, nextAt:0, layout:lastDoorLayout, feedback:''};\n  }\n}\n\nfunction start() {\n  if (status === \"result\") reset();\n  status = 'play';\n  byId('cover').hidden = true;\n}\n\nfunction showCover(title, message, label, action, stars = 0) {\n  const cover = byId('cover');\n  cover.replaceChildren();\n  const heading = document.createElement('strong');\n  heading.textContent = title;\n  const body = document.createElement('p');\n  body.textContent = message;\n  if (stars) {\n    const rating = document.createElement('div');\n    rating.className = 'grade';\n    rating.textContent = '★'.repeat(stars) + '☆'.repeat(3-stars);\n    cover.append(rating);\n  }\n  const button = document.createElement('button');\n  button.className = 'primary';\n  button.textContent = label;\n  button.onclick = action;\n  cover.append(heading, body, button);\n  cover.hidden = false;\n}\n\nfunction finish(title, message, stars) {\n  status = 'result';\n  inputOwner = null;\n  if(campaign){\n    window.parent.postMessage({type:'orbit-stage',stage:mission,win:stars>0,\n      detail:message,stars,seconds:state.time,supplyUsed},\"*\");\n    return;\n  }\n  if (stars > readRecord(mission)) {\n    try { localStorage.setItem(recordKey(mission), stars); } catch {}\n  }\n  showCover(title, message, '再试一次', start, stars);\n}\n\nconst shipY = 409;\nconst rowSpeed = 204;\nconst rowCenter = (row, time) => row.center + row.sway * Math.sin(time * 2.1);\nfunction flySlalom(dt) {\n  state.x = clamp(state.x + (held() ? -1 : 1) * 179 * dt, 13, W-13);\n  const row = state.rows[state.passed];\n  if (state.time \u003c row.at) return;\n  const gap = Math.abs(rowCenter(row, row.at) - state.x);\n  if (gap > row.half - 10) {\n    finish('撞上碎石了', '已穿过 '+state.passed+' / '+rowCount+' 排。提前朝下一个缺口移动。', 0);\n    return;\n  }\n  if (row.bonus && gap \u003c 15) state.bonuses++;\n  state.passed++;\n  if (state.passed === state.rows.length) {\n    finish('成功逃生', '穿过 '+rowCount+' 排碎石，拿到 '+state.bonuses+' / '+rowCount/3+' 颗星标。',\n      state.bonuses >= (campaign ? 2 : 3) ? 3 : state.bonuses ? 2 : 1);\n  }\n}\n\nfunction platformY() {\n  return state.moving ? 428 + 24 * Math.sin(state.time * 1.4) : 444;\n}\nfunction land(dt) {\n  const ignition=held()?dt:Math.min(state.ignition??0,dt);\n  const burn=Math.min(state.fuel,ignition);\n  state.ignition=Math.max(0,(state.ignition??0)-dt);\n  state.fuel -= burn;\n  state.speed = clamp(state.speed + state.gravity * dt - 255 * burn, -105, 205);\n  state.y = Math.max(25, state.y + state.speed * dt);\n  if (state.y + 13 \u003c platformY()) return;\n  const platformSpeed = state.moving ? 33.6 * Math.cos(state.time * 1.4) : 0;\n  const impact = Math.max(0, state.speed - platformSpeed);\n  if (impact >= 55) {\n    finish('落地太重', '下落太快，撞到了平台。下次看到「按住减速」就按住，速度变绿后松手。', 0);\n    return;\n  }\n  finish('平稳着陆', '触地速度 '+Math.round(impact)+'，剩余燃料 '+state.fuel.toFixed(1)+' 秒。', impact \u003c 27 && state.fuel > .3 ? 3 : impact \u003c 40 ? 2 : 1);\n}\n\nconst doorY = 137;\nconst launchY = 425;\nconst projectileSpeed = 425;\nconst shotDuration = (launchY - doorY) / projectileSpeed;\nconst doorWidth = round => (campaign?50:57) - round * 3;\nfunction doorCenter(t) {\n  return 200 + (67 + state.round * 8) * Math.sin(t * (1.35 + state.round * .14) + state.round * 1.2 + state.layout * 1.8);\n}\nfunction aimX(t) {\n  return 200 + 144 * Math.sin(t * 1.65 + state.round * .9);\n}\nfunction fire() {\n  if (state.shot || state.nextAt) return;\n  state.shot = {at:state.time, x:aimX(state.time)};\n}\nfunction deliver() {\n  if (state.nextAt && state.time >= state.nextAt) {\n    state.nextAt = 0;\n    state.shot = null;\n    state.feedback = '';\n    state.round++;\n    const rounds=doorRounds();\n    if (state.round === rounds) {\n      const gold=rounds;\n      const silver=campaign?3:rounds-1;\n      const stars=state.hits>=gold ? 3 : state.hits>=silver ? 2 : !campaign&&state.hits>=2 ? 1 : 0;\n      finish('投递结果', '成功送入 '+state.hits+' / '+rounds+' 枚货舱。', stars);\n      return;\n    }\n  }\n  if (!state.shot || state.nextAt || state.time \u003c state.shot.at + shotDuration) return;\n  const arrivedAt = state.shot.at + shotDuration;\n  const hit = Math.abs(doorCenter(arrivedAt) - state.shot.x) \u003c doorWidth(state.round) - 7;\n  state.streak=hit?(state.streak||0)+1:0;\n  if (hit) state.hits++;\n  if(campaign&&!hit){\n    finish('本关未通过','第 '+(state.round+1)+' 球没进。重试本关，三球全部进门才能通关。',0);\n    return;\n  }\n  state.feedback=hit?(state.streak>1?'连续命中 ×'+state.streak:'成功送入'):'撞上舱门';\n  state.nextAt = state.time + .55;\n}\n\nfunction press(owner) {\n  if (held() || (status !== 'ready' && status !== 'play')) return;\n  if(status==='ready')start();\n  inputOwner = owner;\n  if (mission === 1) state.ignition=.11;\n  if (mission === 2) fire();\n}\n\nfunction release(owner) {\n  if (owner === inputOwner) inputOwner = null;\n}\n\nfunction cancelInput(){\n  inputOwner=null;\n  if(state&&mission===1)state.ignition=0;\n}\n\ndocument.addEventListener('contextmenu',event=>event.preventDefault());\ndocument.addEventListener('selectstart',event=>event.preventDefault());\nconst canStartInput=()=>status==='ready'||status==='play';\nfor(const target of [byId('scene'),byId('control')]){\n  if(typeof window.PointerEvent==='function'){\n    target.addEventListener('pointerdown',event=>{\n      if(event.button!==0||event.target.closest('#cover button')||!canStartInput())return;\n      event.preventDefault();\n      press(event.pointerId);\n      if(inputOwner===event.pointerId)target.setPointerCapture?.(event.pointerId);\n    });\n    target.addEventListener('pointerup',event=>release(event.pointerId));\n    for(const type of ['pointercancel','lostpointercapture']){\n      target.addEventListener(type,event=>{\n        if(inputOwner===event.pointerId)cancelInput();\n      });\n    }\n  }else{\n    target.addEventListener('touchstart',event=>{\n      if(event.target.closest('#cover button')||!canStartInput())return;\n      event.preventDefault();\n      for(const touch of Array.from(event.changedTouches))press(touch.identifier);\n    },{passive:false});\n    target.addEventListener('touchend',event=>{\n      for(const touch of Array.from(event.changedTouches))release(touch.identifier);\n    });\n    target.addEventListener('touchcancel',event=>{\n      if(Array.from(event.changedTouches).some(touch=>touch.identifier===inputOwner))cancelInput();\n    });\n  }\n}\nwindow.addEventListener('keydown', event => {\n  if (event.code!=='Space' || status!=='play') return;\n  event.preventDefault();\n  if (!event.repeat) press('space');\n});\nwindow.addEventListener('keyup', event => {\n  if (event.code === 'Space') release('space');\n});\nwindow.addEventListener('blur',cancelInput);\ndocument.addEventListener('visibilitychange', () => {\n  if(document.hidden)cancelInput();\n});\nbyId('menuButton').onclick = menu;\n\nfunction resize() {\n  const bounds = canvas.getBoundingClientRect();\n  if (!bounds.width || !bounds.height) return;\n  const scale = Math.min(window.devicePixelRatio || 1, 2);\n  canvas.width = bounds.width * scale;\n  canvas.height = bounds.height * scale;\n  ctx.setTransform(canvas.width/W, 0, 0, canvas.height/H, 0, 0);\n}\nwindow.addEventListener('resize', resize);\n\nfunction circle(x,y,r,color) {\n  ctx.fillStyle=color;\n  ctx.beginPath();\n  ctx.arc(x,y,r,0,2*Math.PI);\n  ctx.fill();\n}\nfunction line(x,y,toX,toY,color,width=1) {\n  ctx.strokeStyle=color;\n  ctx.lineWidth=width;\n  ctx.beginPath();\n  ctx.moveTo(x,y);\n  ctx.lineTo(toX,toY);\n  ctx.stroke();\n}\nfunction label(text,x,y,color=palette.gold) {\n  ctx.font='600 14px Inter, sans-serif';\n  ctx.textAlign='center';\n  ctx.fillStyle=color;\n  ctx.fillText(text,x,y);\n}\nfunction ship(x,y,thrust) {\n  if (thrust) {\n    ctx.fillStyle=palette.gold;\n    ctx.beginPath();\n    ctx.moveTo(x-6,y+9);\n    ctx.lineTo(x,y+28+4*Math.sin(state.time*46));\n    ctx.lineTo(x+6,y+9);\n    ctx.fill();\n  }\n  ctx.fillStyle='#eaf3ff';\n  ctx.beginPath();\n  ctx.moveTo(x,y-17);\n  ctx.lineTo(x+12,y+12);\n  ctx.lineTo(x,y+8);\n  ctx.lineTo(x-12,y+12);\n  ctx.closePath();\n  ctx.fill();\n  circle(x,y-2,4,palette.cyan);\n}\nfunction drawSlalom() {\n  for (const row of state.rows) {\n    const y=shipY+(state.time-row.at)*rowSpeed;\n    if(y \u003c -20 || y > H+20) continue;\n    const center=rowCenter(row,state.time);\n    const left=center-row.half, right=center+row.half;\n    ctx.fillStyle='#55435d';\n    ctx.fillRect(0,y-7,left,14);\n    ctx.fillRect(right,y-7,W-right,14);\n    line(0,y,left,y,'#bd7988',2);\n    line(right,y,W,y,'#bd7988',2);\n    for (let x=13; x\u003cW; x+=21) {\n      if (x\u003cleft-7 || x>right+7)circle(x,y,4,'#e0a09a');\n    }\n    if (row.bonus && y \u003c shipY) label('✦',center,y+5);\n  }\n  ship(state.x,shipY,true);\n  byId('stat').textContent=state.passed+'/'+rowCount+' 排 · '+state.bonuses+'/'+rowCount/3+' 星标';\n}\nfunction landingGuidance(speed,altitude,fuel,firing){\n  if(fuel\u003c=0)return {text:'燃料用完了',detail:'松手，等待着陆',color:palette.gold};\n  const stoppingDistance=Math.max(0,(speed*speed-35*35)/(2*(255-state.gravity)));\n  if(speed>48&&altitude\u003cstoppingDistance+17){\n    return {text:'按住减速',detail:'按住下方大按钮',color:palette.gold};\n  }\n  if(firing&&speed>35)return {text:'正在减速',detail:'速度变绿后松手',color:palette.gold};\n  return {text:'松手下降',detail:altitude\u003c75?'速度安全，准备着陆':'先松手，快接近平台再减速',color:palette.green};\n}\n\nfunction drawLanding() {\n  const pad=platformY();\n  ctx.fillStyle='#394a69';\n  ctx.fillRect(100,pad,200,12);\n  line(100,pad,300,pad,palette.green,3);\n  label('着陆平台',200,pad+35,palette.green);\n  line(200,state.y+35,200,pad,'#a6c7ed66');\n  const firing=(held()||state.ignition>0)&&state.fuel>0;\n  ship(200,state.y,firing);\n  const speed=Math.max(0,state.speed-(state.moving?33.6*Math.cos(state.time*1.4):0));\n  const altitude=pad-state.y-13;\n  const guidance=landingGuidance(speed,altitude,state.fuel,firing);\n  label(guidance.text,200,37,guidance.color);\n  label(guidance.detail,200,60,'#d1e4f7');\n  const safe=speed\u003c55;\n  label(safe?'下降速度安全':'下降太快',309,Math.max(91,Math.min(pad-25,state.y+5)),safe?palette.green:palette.gold);\n  byId('stat').textContent=(safe?'速度安全':'速度太快')+' · 燃料 '+state.fuel.toFixed(1)+'秒';\n  if(status==='play'){\n    byId('control').textContent=guidance.text==='按住减速'?'现在按住这里减速':\n      firing?'正在减速 · 速度变绿后松手':'按住这里减速 · 松开继续下降';\n    byId('help').textContent='按住画面或下方按钮都能减速。看到绿色「下降速度安全」就松手。电脑可用空格。';\n  }\n}\nfunction drawDelivery() {\n  const center=doorCenter(state.time), gap=doorWidth(state.round);\n  line(0,doorY,center-gap,doorY,'#be8299',11);\n  line(center+gap,doorY,W,doorY,'#be8299',11);\n  line(center-gap,doorY,center+gap,doorY,palette.green,2);\n  label('移动闸门',center,doorY-17,palette.green);\n  const x=state.shot?.x ?? aimX(state.time);\n  if(!state.shot) {\n    if(campaign&&supplyUsed){\n      const predicted=doorCenter(state.time+shotDuration);\n      line(predicted-gap+7,doorY-28,predicted+gap-7,doorY-28,palette.cyan,3);\n      label('货舱抵达时的门口',predicted,doorY-44,palette.cyan);\n    }\n    ctx.setLineDash([4,6]);\n    line(x,launchY-17,x,doorY-2,'#ffd08c9c');\n    ctx.setLineDash([]);\n  }else{\n    const y=Math.max(doorY,launchY-projectileSpeed*(state.time-state.shot.at));\n    circle(x,y,8,palette.gold);\n  }\n  ship(x,launchY,false);\n  if(state.feedback)label(state.feedback,200,245);\n  byId('stat').textContent='第 '+Math.min(doorRounds(),state.round+1)+'/'+doorRounds()+' 发 · 命中 '+state.hits;\n}\nfunction frame(now) {\n  const dt = Math.min(.032, (now-previous)/1000);\n  previous = now;\n  if (status !== 'menu') {\n    if (status === 'play' && !document.hidden) {\n      state.time += dt;\n      [flySlalom,land,deliver][mission](dt);\n    }\n    const bg=ctx.createLinearGradient(0,0,W,H);\n    bg.addColorStop(0,'#172842');\n    bg.addColorStop(1,'#0a1326');\n    ctx.fillStyle=bg;\n    ctx.fillRect(0,0,W,H);\n    for (let i=0;i\u003c64;i++) {\n      const y=(i*83+(mission===0?state.time*42:0))%H;\n      circle((i*103)%W,y,i%9===0?1.6:.75,'#aac4ef70');\n    }\n    [drawSlalom,drawLanding,drawDelivery][mission]();\n    byId('control').dataset.held=String(status==='play'&&held());\n  }\n  requestAnimationFrame(frame);\n}\nif(campaign){\n  byId('flightHeader').textContent='深空长途投递 · '+params.get('position')+' / '+params.get('total');\n  byId('returnLink').hidden=true;\n  byId('menuButton').hidden=true;\n  byId('exitFlight').hidden=false;\n  byId('exitFlight').onclick=()=>window.parent.postMessage({type:'orbit-exit'},\"*\");\n  prepare(stageId);\n}else menu();\nrequestAnimationFrame(frame);\n\u003c/script>\u003c/body>\u003c/html>\n";
+function loadOfflineMission(frame,params){
+  frame.srcdoc=offlineMission.replace('<body>', '<body><script>window.orbitOfflineParams='+JSON.stringify(params)+'<'+ '/script>');
+}
+function openOfflinePractice(){
+  closeMissionFrame();
+  const frame=document.createElement('iframe');
+  missionFrame=frame;
+  frame.className='embedded-mission';
+  frame.title='单独练习';
+  loadOfflineMission(frame,'');
+  document.querySelector('.shell').append(frame);
+}
+
+function closeMissionFrame() {
+  missionFrame?.remove();
+  missionFrame=null;
+}
+
+function openMissionStage(sector) {
+  closeMissionFrame();
+  mode='mission';
+  elapsed=0;
+  cargo=null;
+  grazes=0;
+  held=false;
+  engaged=false;
+  $('overlay').classList.add('hidden');
+  best=0;
+  try{best=Number(localStorage.getItem(expeditionKey))||0}catch{}
+  $('edition').textContent=sector.title;
+  updateHUD();
+
+  const frame=document.createElement('iframe');
+  missionFrame=frame;
+  frame.className='embedded-mission';
+  frame.title=sector.title;
+  const missionUrl='./missions.html?stage='+sector.challenge+'&layout='+sector.layout+
+    '&position='+(expedition.sector+1)+'&total='+expedition.sectors.length+'&supplies='+expedition.supplies+'&v=13';
+  loadOfflineMission(frame,missionUrl.split('?')[1]);
+  frame.addEventListener('load',()=>{if(missionFrame===frame)frame.focus()});
+  document.querySelector('.shell').append(frame);
+}
+
+window.addEventListener('message',event=>{
+  if(mode!=='mission'||!missionFrame||
+    event.source!==missionFrame.contentWindow)return;
+  const result=event.data;
+  if(result?.type==='orbit-exit'){intro();return}
+  if(result?.type!=='orbit-stage'||typeof result.win!=='boolean'||
+    !Number.isFinite(result.seconds)||result.seconds<0||
+    !Number.isInteger(result.stars)||result.stars<0||result.stars>3)return;
+  const sector=expedition.sectors[expedition.sector];
+  if(result.stage!==sector.challenge)return;
+  elapsed=result.seconds;
+  let detail=result.detail;
+  if(result.win){
+    expedition.challengeStars+=result.stars;
+    if(sector.challenge===0){
+      const reward=result.stars===3?2:1;
+      expedition.supplies+=reward;
+      detail+=' 获得 '+reward+' 份补给，可留给降落或投递。';
+    }else if(result.supplyUsed===true&&expedition.supplies>0){
+      expedition.supplies--;
+    }else if(sector.challenge===1&&result.stars===3){
+      expedition.supplies++;
+      detail+=' 节能着陆，奖励 1 份补给，可开启舱门预瞄。';
+    }
+  }
+  closeMissionFrame();
+  expeditionFinish(result.win,detail);
+});
+
+function expeditionScore(run){
+  return {
+    cargo:Math.round(30*Math.min(7,run.cargo)/7),
+    stars:Math.round(25*Math.min(9,run.challengeStars)/9),
+    speed:Math.max(0,25-Math.ceil(Math.max(0,run.time-75)/5)),
+    retries:Math.max(0,20-run.retries*4)
+  };
+}
+
+function recordExpedition(run){
+  const parts=expeditionScore(run);
+  const score=parts.cargo+parts.stars+parts.speed+parts.retries;
+  window.GameRank?.submit(score);
+  return {score,parts};
+}
+function rankingMarkup(result){
+  const {score,parts}=result;
+  const grade=score>=90?'S':score>=80?'A':score>=65?'B':'C';
+  return '<div class="flight-score"><strong>'+grade+' 级 · '+score+' / 100</strong><span>全服成绩</span></div>'+
+    '<details class="flight-ranking"><summary>评分标准</summary>'+
+    '<p>货物 '+parts.cargo+'/30 · 星级 '+parts.stars+'/25 · 速度 '+parts.speed+'/25 · 失误 '+parts.retries+'/20</p>'+
+    '<p>75 秒内速度满分，超出每 5 秒扣 1 分。每重试一次扣 4 分。同分按成绩达成时间排序。</p></details>'+
+    '<button class="smallbutton" id="resultRank">🏆 全服排行榜</button>';
+}
+
+function expeditionFinish(win,reason) {
+  held=false;
+  engaged=false;
+  expedition.time+=elapsed;
+  const finalSector=expedition.sector===expedition.sectors.length-1;
+  if(win){
+    expedition.cargo+=Number(Boolean(cargo?.kind==='parcel'?cargo.delivered:cargo?.picked&&!cargo.expired));
+    expedition.grazes+=grazes;
+  }else expedition.retries++;
+  const completed=win&&finalSector;
+  let bestCargo=expedition.cargo;
+  if(completed){
+    try{
+      const previousCargo=Number(localStorage.getItem(expeditionKey+'Cargo'))||0;
+      bestCargo=Math.max(previousCargo,expedition.cargo);
+      if(bestCargo>previousCargo)localStorage.setItem(expeditionKey+'Cargo',bestCargo);
+    }catch{}
+  }
+  if(completed&&expedition.retries===0&&(!best||expedition.time<best)){
+    best=expedition.time;
+    try{localStorage.setItem(expeditionKey,best)}catch{}
+  }
+  mode=completed?'won':win?'sectorDone':'lost';
+  $('overlay').classList.remove('hidden');
+  const title=completed?'长途投递完成':win?'航段完成':'从本航段再飞一次';
+  const note=completed?'飞船已着陆，货物已送入舱门。':
+    win?'下一段 · '+expedition.sectors[expedition.sector+1].title:'';
+  const nextMechanic=win&&!completed?expedition.sectors[expedition.sector+1].mechanic:null;
+  const tip=(win&&!completed?expedition.sectors[expedition.sector+1].brief:null) || (nextMechanic==='portal'?'飞进紫色入口，从远处出口飞出。':
+    nextMechanic==='reflector'?'飞向青色反弹板，借反弹改变方向。':
+    nextMechanic==='doubleGate'?'宽路可以逐站飞，金色窄口要一口气穿过两道门。':
+    nextMechanic==='rescue'?'救生舱会左右漂移。用飞船接到它，再把乘员送到终点。':
+    nextMechanic==='urgent'?'接到急件才开始计时。7.5 秒内送达，可以借喷流或跳站。':'');
+  const flightStages=expedition.sectors.slice(0,expedition.sector+1).filter(stage=>stage.challenge===undefined).length;
+  const stageDetails=typeof reason==='string'?reason:'';
+  const label=completed?'开启新的长途投递':win?'进入下一航段 →':'立即重试本航段 ↻';
+  $('panel').innerHTML='<div class="eyebrow">深空长途投递 · '+(expedition.sector+1)+' / '+expedition.sectors.length+'</div>'+
+    '<h1>'+title+'</h1><p>'+note+(tip?'<br>'+tip:'')+'</p>'+(stageDetails?'<p id=stageDetails></p>':'')+
+    '<div class="resultnums"><div><b>'+expedition.time.toFixed(1)+'s</b><small>总飞行用时</small></div>'+
+    '<div><b>'+expedition.cargo+' / '+flightStages+'</b><small>额外货物</small></div>'+
+    '<div><b>'+expedition.challengeStars+' / 9</b><small>特种任务星级</small></div></div>'+
+    (completed?rankingMarkup(recordExpedition(expedition)):'')+
+    '<button id="again" class="primary">'+label+'</button>'+
+    (completed?'<button id="replayRoute" class="smallbutton">重飞同一条航线</button> ':'')+
+    '<button id="choose" class="smallbutton">选择其他航线</button>'+
+    '<div class="subnote">补给剩余 '+expedition.supplies+' 份 · 重试 '+expedition.retries+' 次 · '+(completed?'最多送达 '+bestCargo+' 件额外货物':'全程零重试可刷新纪录')+'</div>';
+  if(stageDetails)$('stageDetails').textContent=stageDetails;
+  if(completed)$('resultRank').onclick=()=>window.GameRank?.open();
+  $('again').onclick=()=>{
+    if(completed)start();
+    else {
+      if(win)expedition.sector++;
+      beginSector();
+    }
+  };
+  if(completed)$('replayRoute').onclick=()=>{
+    expedition={...expedition,sector:0,time:0,cargo:0,grazes:0,retries:0,challengeStars:0,supplies:0};
+    beginSector();
+  };
+  $('choose').onclick=intro;
+  beep(win?740:160,.22);
+  updateHUD();
+}
+const rocks=[{x:36,y:-600,r:26},{x:410,y:-880,r:31},{x:35,y:-1180,r:24},{x:415,y:-1460,r:34}];
+
+function configureCourse() {
+  const course=inExpedition()?expedition.sectors[expedition.sector]:courses[courseIndex];
+  anchors=course.x.map((x,i)=>({x,baseX:x,y:course.y[i],moves:course.moving?.includes(i)}));
+  boosts=(course.boostAfter||[]).map(i=>({
+    x:(anchors[i].x+anchors[i+1].x)/2,
+    y:(anchors[i].y+anchors[i+1].y)/2,
+    used:false
+  }));
+  configureExpeditionObjects(course);
+  boostsHit=0;
+  grazes=0;
+  best=0;
+  try{best=+localStorage.getItem(courses[courseIndex].key)||0}catch{}
+  $('edition').textContent=course.title;
+}
+
+function moveBeacons() {
+  for (const [i,anchor] of anchors.entries()) {
+    if(anchor.moves) anchor.x=anchor.baseX+31*Math.sin(elapsed*1.85+i*1.2);
+  }
+}
+
+function applyBoost() {
+  for (const ring of boosts) {
+    if(ring.used||Math.hypot(ship.x-ring.x,ship.y-ring.y)>30) continue;
+    ring.used=true;
+    boostsHit++;
+    ship.vx*=1.65;
+    ship.vy*=1.65;
+    burst(ring.x,ring.y,'#ffd28a',26);
+    beep(740,.19);
+    showToast('喷流加速！','已穿过 '+boostsHit+' / '+boosts.length+' 道喷流环');
+  }
+}
+
+function drawBoosts() {
+  for (const ring of boosts) {
+    const color=ring.used?'#c5a16d55':'#ffce82';
+    ctx.lineWidth=1.5;
+    circle(ring.x,ring.y,30,ring.used?null:'#ffbf6020',color);
+    circle(ring.x,ring.y,22,null,ring.used?'#c5a16d26':'#ffc77780');
+    textAt('»',ring.x,ring.y+8,26,color);
+    textAt('喷流加速',ring.x,ring.y+46,10,color);
+  }
+}
+
+function coursePicker() {
+  return '<div class="course-picker" aria-label="选择航线">'+courses.map((course,i)=>
+    '<button class="course" data-course="'+i+'" aria-pressed="'+(i===courseIndex)+'"><span class="course-num">0'+(i+1)+'</span><b>'+course.title+'</b><small>'+course.detail+'</small></button>'
+  ).join('')+'</div>';
+}
+const stars=Array.from({length:110},(_,i)=>({x:(Math.sin(i*127.1)*43758.5453%1+1)%1,y:(Math.sin(i*311.7)*19341.321%1+1)%1,r:i%6===0?1.5:.7}));
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);canvas.width=r.width*dpr;canvas.height=r.height*dpr;W=440;H=r.height/r.width*W;ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}window.addEventListener('resize',resize);resize();
+function beep(freq=440,dur=.1){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audioCtx.currentTime);g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch{}}
+function showToast(title,sub){$('toast').querySelector('strong').textContent=title;$('toast').querySelector('small').textContent=sub;$('toast').classList.add('show');toastLeft=1.7}
+function intro(){closeMissionFrame();expedition=null;mode='menu';$('overlay').classList.remove('hidden');$('panel').innerHTML='<div class="eyebrow">一根手指 · 一段星际航程</div><h1>把自己甩向星空。</h1><p>用一根手指绕圈、松手、接力，把货物送到终点。</p><div class="steps"><div class="step"><span class="symbol">◎</span><b>按住绕圈</b><small>观察前方信标</small></div><div class="step"><span class="symbol">↗</span><b>松手飞出</b><small>沿虚线方向出发</small></div><div class="step"><span class="symbol">◉</span><b>再按住接住</b><small>进入光圈自动连接</small></div></div>'+coursePicker()+(courseIndex===expeditionIndex?'<p style="margin-bottom:12px">刚接住就松手，可以擦圈保速。继续按住则稳稳绕圈。</p>':'')+'<button class="primary" id="start">开始投递 →</button><a href="#" onclick="openOfflinePractice();return false" style="display:block;text-align:center;margin-top:12px;padding:10px;border:1px solid #ffd08c70;border-radius:10px;color:#ffd08c;text-decoration:none;font-size:13px">单独练习特种任务 →</a>'+'<button class="smallbutton" id="lobbyRank">🏆 全服排行榜</button>';$('lobbyRank').onclick=()=>window.GameRank?.open();$('start').onclick=start;document.querySelectorAll('[data-course]').forEach(button=>{button.onclick=()=>{courseIndex=Number(button.dataset.course);intro()}});if(courseIndex===expeditionIndex)expedition=makeExpedition();reset()}
+function reset(){configureCourse();index=0;elapsed=0;flightTime=0;held=false;engaged=false;releases=0;skips=0;trail=[];particles=[];ship={x:anchors[0].x,y:58,a:Math.PI/2,r:58,dir:inExpedition()&&expedition.sectors[expedition.sector].mirrored?1:-1,attached:true,vx:0,vy:0};cam=ship.y-H*.67;updateHUD()}
+function start(e){e?.stopPropagation();expedition=courseIndex===expeditionIndex?makeExpedition():null;beginSector()}
+function beginSector(){
+  const sector=inExpedition()?expedition.sectors[expedition.sector]:null;
+  if(sector?.challenge!==undefined){openMissionStage(sector);return}
+  mode='playing';reset();paused=Boolean(document.hidden);$('overlay').classList.add('hidden');$('hint').textContent='按住屏幕，观察虚线方向';$('subhint').textContent='虚线朝向下一站时松手，再按住接住';beep(440)}
+function updateHUD(){
+  const banner=$('missionObjective');
+  const required=mode==='playing'&&inExpedition()&&cargo?.kind;
+  banner.hidden=!required;
+  if(required){
+    const names={parcel:'金色快递箱',rescue:'救生舱',urgent:'急件',warp:'跃迁货物',bounce:'反弹货物'};
+    const destination=cargo.kind==='parcel'?'金色收货站':'航段终点';
+    const seconds=Number.isFinite(cargo.deadline)&&cargo.picked?' · '+Math.max(0,cargo.deadline-elapsed).toFixed(1)+' 秒':'';
+    const extra=cargo.kind==='parcel'?' · 跳站 '+Math.min(1,skips)+'/1':
+      cargo.kind==='warp'&&!portal?.used?' · 需要通过传送门':
+      cargo.kind==='bounce'&&!reflector?.used?' · 需要触发反弹板':'';
+    const objective=(cargo.picked?'已取得'+names[cargo.kind]+' · 飞往'+destination+seconds:
+      (cargo.kind==='rescue'?'任务 · 飞进救生舱的蓝圈，再送往终点':'任务 · 取到'+names[cargo.kind]+'，再飞往'+destination))+extra;
+    if(banner.textContent!==objective)banner.textContent=objective;
+  }
+  if(inExpedition()){
+    $('station').innerHTML=(expedition.sector+1)+' <span>/ '+expedition.sectors.length+' 航段</span>';
+    $('timer').innerHTML=(expedition.time+(mode==='playing'?elapsed:0)).toFixed(1)+'<span>s</span>';
+    $('best').innerHTML=best?best.toFixed(1)+'<span>s</span>':'—';
+    const challenge=expedition.sectors[expedition.sector].challenge!==undefined;
+    const part=mode==='won'||mode==='sectorDone'?1:challenge?0:index/(anchors.length-1);
+    $('progress').style.width=((expedition.sector+part)/expedition.sectors.length*100)+'%';
+    return;
+  }
+$('station').innerHTML=String(index+1).padStart(2,'0')+' <span>/ 08</span>';$('timer').innerHTML=elapsed.toFixed(1).padStart(4,'0')+'<span>s</span>';$('best').innerHTML=best?best.toFixed(1)+'<span>s</span>':'—';$('progress').style.width=(index/7*100)+'%'}
+function burst(x,y,color,count=18){for(let i=0;i<count;i++){let a=i/count*Math.PI*2;particles.push({x,y,vx:Math.cos(a)*(35+Math.random()*100),vy:Math.sin(a)*(35+Math.random()*100),life:.8,color})}}
+function finishFlightSector(){
+  if(cargo?.kind&&!cargo.picked){
+    const names={parcel:'金色快递箱',urgent:'急件',rescue:'救生舱',warp:'跃迁货物',bounce:'反弹货物'};
+    finish(false,'任务未完成：漏拿了'+names[cargo.kind]+'。重试本段，先飞过目标再接入终点。');
+    return;
+  }
+  if(cargo?.expired){
+    finish(false,'急件超时了。重试本段，接到急件后尽快抵达终点。');
+    return;
+  }
+  if(cargo?.kind==='warp'&&!portal?.used){
+    finish(false,'还没穿过紫色传送门。先跃迁，再带货到终点。');
+    return;
+  }
+  if(cargo?.kind==='bounce'&&!reflector?.used){
+    finish(false,'还没触发青色反弹板。反弹后再接住下一站。');
+    return;
+  }
+  if(cargo?.kind==='parcel'){
+    if(skips<1){
+      finish(false,'快递带到了，还差一次跳站。瞄准隔一站的信标，试着一口气飞过去。');
+      return;
+    }
+    cargo.delivered=true;
+    expedition.supplies++;
+    finish(true,'快递已签收，额外获得 1 份补给。');
+    return;
+  }
+  finish(true);
+}
+
+function attach(j){const a=anchors[j],old=index;ship.entrySpeed=Math.hypot(ship.vx,ship.vy);ship.caughtAt=elapsed;index=j;ship.r=58;ship.a=Math.atan2(ship.y-a.y,ship.x-a.x);const cross=(ship.x-a.x)*ship.vy-(ship.y-a.y)*ship.vx;ship.dir=cross>=0?1:-1;ship.attached=true;ship.x=a.x+Math.cos(ship.a)*58;ship.y=a.y+Math.sin(ship.a)*58;flightTime=0;burst(a.x,a.y,'#adffc9');beep(490+j*65,.16);if(j>old+1){skips+=j-old-1;showToast('漂亮的捷径！','跳过 '+(j-old-1)+' 座信标')}else showToast(j===anchors.length-1?'航段到达':'连接成功 · '+String(j+1).padStart(2,'0'),j<3?'保持按住绕圈，松开继续出发':'找准时机，让航线更流畅');if(j===anchors.length-1)finishFlightSector();updateHUD()}
+function finish(win,reason){if(inExpedition()){expeditionFinish(win,reason);return}mode=win?'won':'lost';held=false;engaged=false;if(win){if(!best||elapsed<best){best=elapsed;try{localStorage.setItem(courses[courseIndex].key,best)}catch{}}beep(880,.3)}else{burst(ship.x,ship.y,'#ffc7a3',30);beep(160,.25)}$('overlay').classList.remove('hidden');$('panel').innerHTML='<div class="eyebrow">'+(win?'DELIVERY COMPLETE':'FLIGHT INTERRUPTED')+'</div><h1>'+(win?'能量，准时送达。':'差一点，再飞一次。')+'</h1><p>'+(win?'你已经掌握了引力接力。试着少绕一圈，或直接飞向更远的信标。':reason)+'</p><div class="resultnums"><div><b>'+elapsed.toFixed(1)+'<span style="font-size:13px">s</span></b><small>本次用时</small></div><div><b>'+String(index+1).padStart(2,'0')+'/8</b><small>到达信标</small></div><div><b>'+(courseIndex===1?boostsHit:skips)+'</b><small>'+(courseIndex===1?'喷流加速':'成功跳站')+'</small></div></div><button class="primary" id="again">'+(win?'再飞一趟 · 挑战更快 →':'立即重试 ↻')+'</button><button class="smallbutton" id="choose">选择其他航线</button><div class="subnote">'+(win?'最佳 '+best.toFixed(1)+'s':'技巧：飞出去后可以提前按住，进入下一站光圈就会自动连接。')+'</div>';$('again').onclick=start;$('choose').onclick=intro;updateHUD()}
+function press(e){if(e?.target?.closest('button,.panel'))return;if(mode!=='playing')return;e?.preventDefault();held=true;engaged=true;audioCtx?.resume();$('inputIcon').textContent='◉'}
+function release(e){if(mode!=='playing')return;if(e)e.preventDefault();const launch=engaged&&held&&ship.attached;held=false;engaged=false;$('inputIcon').textContent='◎';if(launch){const speed=launchSpeed();if(grazeReady()){
+    grazes++;burst(ship.x,ship.y,'#95f5ff',13);
+    showToast('擦圈保速！','顺势飞出 · 本段 '+grazes+' 次');
+  }
+  ship.vx=-Math.sin(ship.a)*ship.dir*speed;ship.vy=Math.cos(ship.a)*ship.dir*speed;ship.attached=false;flightTime=0;releases++;beep(300,.07)}}
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);press(e)});canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',()=>{held=false;engaged=false});document.addEventListener('keydown',e=>{if(mode==='mission')return;if(e.code==='Space'){if(mode==='won')return;e.preventDefault();if(!e.repeat){if(mode==='sectorDone'||mode==='lost')$('again').click();else if(mode==='menu')start();else press()}}if(e.code==='KeyR'&&!e.repeat&&mode!=='won')$('restart').click()});document.addEventListener('keyup',e=>{if(e.code==='Space')release(e)});window.addEventListener('blur',()=>{held=false;engaged=false;paused=true});window.addEventListener('focus',()=>{paused=false;last=performance.now()});document.addEventListener('visibilitychange',()=>{paused=document.hidden;held=false;engaged=false;last=performance.now()});$('restart').onclick=()=>{if(inExpedition()&&mode==='playing')finish(false,'重新挑战同一航段，练一遍刚才的路线。');else start()};$('routes').onclick=intro;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent='音效：'+(soundOn?'开':'关')};
+function step(dt){if(paused)return;if(mode==='playing'){if(engaged||releases>0)elapsed+=dt;moveBeacons();updateMission();if(mode!=='playing')return;if(ship.attached){const a=anchors[index];ship.a+=ship.dir*2.35*dt;ship.x=a.x+Math.cos(ship.a)*ship.r;ship.y=a.y+Math.sin(ship.a)*ship.r;$('hint').textContent=held?'松手飞出 · 找准下一站':'按住观察 · 松手出发';$('subhint').textContent=grazeReady()?'现在松手可保速 · 长按可稳定绕圈':'虚线变绿表示可以接入 · 可多绕一圈再出手'}else{const oldX=ship.x,oldY=ship.y;ship.vx+=windAcceleration(ship.x,ship.y)*dt;ship.x+=ship.vx*dt;ship.y+=ship.vy*dt;flightTime+=dt;
+  if(inExpedition()){checkExpeditionObjects(oldX,oldY);if(mode!=='playing')return}
+  applyBoost();if(held){for(let j=index+1;j<anchors.length;j++){if(Math.hypot(ship.x-anchors[j].x,ship.y-anchors[j].y)<94){attach(j);break}}}$('hint').textContent=held?'正在捕获 · 保持按住':'现在按住，接住下一站';$('subhint').textContent='进入前方信标的虚线光圈，会自动建立连接';if(mode==='playing'&&!ship.attached){if(ship.x<8||ship.x>432)finish(false,'飞船偏离了航道。下次稍早或稍晚松手，调整飞出的角度。');else if(flightTime>3.2||ship.y>anchors[index].y+240)finish(false,'没有接上下一站。观察虚线方向，飞出后提前按住屏幕。');else for(const r of rocks)if(Math.hypot(ship.x-r.x,ship.y-r.y)<r.r+8&&!absorbRockHit()){finish(false,'碰到了空间碎石。多绕一点，避开航道边缘。');break}}}if(mode==='playing'){trail.push({x:ship.x,y:ship.y,life:.55});updateHUD()}}for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);for(const p of trail)p.life-=dt;trail=trail.filter(p=>p.life>0);if(toastLeft>0){toastLeft-=dt;if(toastLeft<=0)$('toast').classList.remove('show')}const target=ship.y-H*.67;cam+=(target-cam)*(1-Math.exp(-dt*5))}
+function circle(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function textAt(t,x,y,size,color){ctx.font=size+'px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(t,x,y)}
+function draw(t){ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#102b38');bg.addColorStop(.5,'#0b1928');bg.addColorStop(1,'#111b32');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);const haze=ctx.createRadialGradient(340,H*.4,0,340,H*.4,330);haze.addColorStop(0,'#256e7929');haze.addColorStop(1,'#256e7900');ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);for(const s of stars){const y=((s.y*H-cam*.16)%H+H)%H;circle(s.x*W,y,s.r,'#b8daec'+(s.r>1?'70':'38'))}ctx.save();ctx.translate(0,-cam);ctx.strokeStyle='#8db5c608';ctx.lineWidth=1;for(let y=-2000;y<600;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}for(let x=20;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,-2000);ctx.lineTo(x,600);ctx.stroke()}ctx.setLineDash([3,10]);ctx.strokeStyle='#9ac3d020';ctx.beginPath();anchors.forEach((a,i)=>i?ctx.lineTo(a.x,a.y):ctx.moveTo(a.x,a.y));ctx.stroke();ctx.setLineDash([]);
+for(const r of rocks){ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.y*.03);ctx.fillStyle='#263443';ctx.strokeStyle='#536878';ctx.beginPath();for(let i=0;i<7;i++){let a=i/7*Math.PI*2,rr=r.r*(i%2?.85:1);i?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fill();ctx.stroke();circle(-6,-6,6,'#172736');circle(7,8,4,'#182b3b');ctx.restore()}
+drawExpeditionObjects();drawBoosts();for(let i=0;i<anchors.length;i++){const a=anchors[i];if(a.y-cam<-150||a.y-cam>H+150)continue;const active=i===index,next=i===index+1,done=i<index,col=done?'#5c9c94':i===anchors.length-1?'#ffd49b':active?'#aff8c9':'#86dce9';ctx.lineWidth=1;if(a.moves){ctx.strokeStyle='#86dce94d';ctx.beginPath();ctx.moveTo(a.baseX-44,a.y);ctx.lineTo(a.baseX+44,a.y);ctx.stroke();circle(a.baseX-44,a.y,2,'#86dce9');circle(a.baseX+44,a.y,2,'#86dce9')}ctx.setLineDash([3,6]);circle(a.x,a.y,94,null,active?'#aff8c920':next?'#9deef15c':'#a4c1d319');ctx.setLineDash([]);circle(a.x,a.y,58,null,active?'#bcf8d04d':'#aac9dd13');const glow=ctx.createRadialGradient(a.x,a.y,6,a.x,a.y,47);glow.addColorStop(0,active?'#aaffc740':'#7edfed25');glow.addColorStop(1,'#7edfed00');circle(a.x,a.y,47,glow);circle(a.x,a.y,24,'#122e3e',col+'66');ctx.save();ctx.translate(a.x,a.y);ctx.rotate(t*.0003*(i%2?1:-1));ctx.lineWidth=3;ctx.strokeStyle=col;ctx.beginPath();ctx.arc(0,0,29,.2,2.1);ctx.stroke();ctx.beginPath();ctx.arc(0,0,29,3.3,5.2);ctx.stroke();ctx.restore();circle(a.x,a.y,15,done?'#3c7775':col);circle(a.x-4,a.y-5,5,'#ffffff65');textAt(i===anchors.length-1?'投递终点':done?'已连接':String(i+1).padStart(2,'0')+' / '+(active?'当前信标':a.moves?'漂移信标':'引力信标'),a.x,a.y+120,10,active?'#acdfc8':'#7392a8');}
+if(ship.attached&&(mode==='playing'||mode==='menu')){const dx=-Math.sin(ship.a)*ship.dir,dy=Math.cos(ship.a)*ship.dir;let aligned=false;for(let i=index+1;i<anchors.length;i++){const target=anchors[i],vy=target.y-ship.y;const arrival=elapsed+Math.hypot(target.baseX-ship.x,vy)/launchSpeed();const targetX=target.moves?target.baseX+31*Math.sin(arrival*1.85+i*1.2):target.x;const vx=targetX-ship.x,proj=vx*dx+vy*dy,perp=Math.abs(vx*dy-vy*dx);if(proj>0&&proj<780&&perp<(target.moves?65:80))aligned=true}const aimBounce=reflectorHit(ship.x,ship.y,dx,dy);
+const aimPortal=portal&&!portal.used&&
+  (portal.entry.x-ship.x)*dx+(portal.entry.y-ship.y)*dy>0&&
+  Math.abs((portal.entry.x-ship.x)*dy-(portal.entry.y-ship.y)*dx)<26;
+const clearGate=clearGateOnLaunch(dx,dy);
+let aimCargo=false;
+if(cargo&&!cargo.picked&&clearGate){
+  const offsetY=cargo.y-ship.y;
+  const arrival=elapsed+Math.hypot((cargo.baseX??cargo.x)-ship.x,offsetY)/launchSpeed();
+  const targetX=cargo.kind==='rescue'?cargo.baseX+37*Math.sin(arrival*2.1):cargo.x;
+  const offsetX=targetX-ship.x;
+  const ahead=offsetX*dx+offsetY*dy;
+  aimCargo=ahead>0&&ahead<330&&Math.abs(offsetX*dy-offsetY*dx)<22;
+}
+const forecast=interferencePreview(dx,dy);
+if(forecast){
+  aligned=forecast.aligned;
+  aimCargo=forecast.cargoAhead&&!forecast.blocked;
+}
+aligned=aligned&&clearGate;
+ctx.strokeStyle=(forecast?.blocked||!clearGate)?'#ff9a8b':aimPortal?'#c3a4ff':aimBounce?'#9bf4ff':aimCargo?'#ffd085':
+  aligned?(grazeReady()?'#a5eeff':'#b8ffd6'):'#c9e6ed66';ctx.lineWidth=1.5;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(ship.x+dx*15,ship.y+dy*15);
+if(forecast){
+  for(const point of forecast.points)ctx.lineTo(point.x,point.y);
+}else if(aimBounce&&aimBounce.distance<240){
+  ctx.lineTo(reflector.x,aimBounce.y);
+  ctx.lineTo(reflector.x-dx*110,aimBounce.y+dy*110);
+}else ctx.lineTo(ship.x+dx*190,ship.y+dy*190);
+ctx.stroke();ctx.setLineDash([]);if(aligned&&mode==='playing')textAt('松手 →',ship.x+dx*100-dy*22,ship.y+dy*100+dx*22,12,'#c4ffdb')}
+if(ship.attached){ctx.strokeStyle=held?'#a6ffd38a':'#a6ffd335';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(anchors[index].x,anchors[index].y);ctx.lineTo(ship.x,ship.y);ctx.stroke()}for(const p of trail)circle(p.x,p.y,2*p.life/.55,'rgba(151,236,222,'+p.life*.6+')');for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/.8);circle(p.x,p.y,2,p.color)}ctx.globalAlpha=1;
+ctx.save();ctx.translate(ship.x,ship.y);let angle=ship.attached?ship.a+ship.dir*Math.PI/2:Math.atan2(ship.vy,ship.vx);ctx.rotate(angle);if(mode!=='lost'){const flame=17+Math.sin(t*.03)*5;ctx.fillStyle='#72e8f58a';ctx.beginPath();ctx.moveTo(-10,-4);ctx.lineTo(-flame-9,0);ctx.lineTo(-10,4);ctx.fill();ctx.shadowColor='#a3f7ef';ctx.shadowBlur=14;ctx.fillStyle='#ecf4e9';ctx.beginPath();ctx.moveTo(16,0);ctx.quadraticCurveTo(2,-10,-12,-9);ctx.lineTo(-7,0);ctx.lineTo(-12,9);ctx.quadraticCurveTo(2,10,16,0);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#4b9aaf';ctx.beginPath();ctx.ellipse(4,0,5,3,0,0,7);ctx.fill();circle(-8,0,3,'#ffc786')}ctx.restore();ctx.restore();if(paused&&mode==='playing'){ctx.fillStyle='#081525cc';ctx.fillRect(0,0,W,H);textAt('飞行已暂停',W/2,H/2,20,'#c1dedf')}}
+function frame(t){const dt=Math.min((t-last)/1000,.032)||.016;last=t;step(dt);draw(t);requestAnimationFrame(frame)}window.GameRank?.configure({game:'gravity-courier',mode:'campaign'});intro();requestAnimationFrame(frame);
+</script></body></html>
